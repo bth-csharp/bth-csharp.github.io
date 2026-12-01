@@ -1,0 +1,54 @@
+---
+title: "Kmom05"
+description: "Arv och mer testning"
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
+---
+
+import { YouTube } from 'astro-embed';
+import Figure from '@components/CustomFigure.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Detta seminarium tar upp arv.
+
+## Förberedelser
+
+Läs [Om seminarier](../).
+
+## <Icon name="open-book" class="inline-icon" label="Interpret code" /> Teori (del 1)
+
+1. Komposition läses ofta "äger"/"innehåller"/"består av", men hur läses relationen arv?
+
+1. Hur ritas relationen arv i ett klassdiagram?  
+
+1. Vad innebär relationen arv och vilken access har en subklass till medlemmar som i basklassen är `private`, `protected` respektive `public`?  
+
+1. Kan man för ett objekt av subklasstyp anropa skyddade (protected) medlemsmetoder i basklassen i Program.cs?  
+
+1. Vilka egenskaper ska "placeras i" en basklass och vilka ska "placeras i" subklasser om man utgår från följande beskrivning:
+Böcker har egenskaperna titel, publiceringsår och författare.
+Film har egenskaperna titel, publiceringsår, speltid och genre. 
+
+1. Varför ska man vara restriktiv med att deklarera medlemsvariabler/attribut `protected`? Hur bör man göra istället?  
+
+1. Måste en subklass konstruktor anropa basklassens konstruktor? Motivera.  
+
+1. När, under vilka förutsättningar, sker ett anrop av en basklass konstruktor i subklassens konstruktor utan att man skriver det explicit?  
+
+1. Vad är överskuggning (overriding)?  
+
+<LinkCard
+  title="Tillbaka till - Kmom05"
+  href="/kmom/kmom05#seminarium"
+/>
