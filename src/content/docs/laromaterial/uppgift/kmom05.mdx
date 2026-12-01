@@ -1,5 +1,5 @@
 ---
-title: "Kmom05: ?"
+title: "Kmom05: Streamingtjänsten MiniStream"
 description: Femte uppgiften
 head:
   - tag: style
@@ -20,11 +20,352 @@ import { YouTube } from 'astro-embed';
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 
-import todoList from '@assets/img/kmom05/todoList.png';
+import MiniStream from '@assets/img/kmom05/MiniStream.png';
+import classdiagramMedia from '@assets/img/kmom05/classdiagramMedia.png';
+
+<Figure
+    src={MiniStream}
+/>
+
+Ett företag vill utveckla en enkel streamingtjänst, **MiniStream**, för att hantera olika typer av media: filmer, TV-serier och poddar. Det finns planer på att lägga till ljudböcker också.
+
+Systemet ska kunna lagra, visa, spela upp och betygsätta innehållet.
+
+Du ska utveckla systemet med hjälp av objektorienterad programmering i C#. Fokus ligger på **arvshierarkin**. Det som är gemensamt för alla sorters media ska ligga i basklassen. Det som är gemensamt för all video ska ligga i en mellanliggande klass och det som är unikt ska ligga i subklasserna (filmer och tv-serier).
+
+Läs igenom hela uppgiften så att du får hela bilden av uppgiften innan du börjar. Kraven ska dock lösas i ordning.
 
 
-:::danger
-Materialet är inte klart.
+## Förkunskaper
 
-Uppgiften publiceras senare!
+:::note
+Du har jobbat igenom [Kmom05](/kmom/kmom05) eller har motsvarande kunskaper.
 :::
+
+## Introduktion
+
+I uppgiften ska du visa att du kan:
+
+- använda arv i flera nivåer
+- skapa och rita en klasshierarki
+- implementera och skapa ett interface
+- använda `virtual` och `override`
+- använda polymorfism
+
+
+### Förutsättningar
+
+- Alla attribut är privata.
+- Använd `this` och `base`.
+- Använd [namngivningsreglerna](/laromaterial/kmom02/inledningoo/#namngivning)
+- Minst en egendefinierad konstruktor i varje klass
+- Konstruktorerna ska sätta objektets tillstånd dvs initiera alla attribut.
+- Varje klass och varje interface ska finnas i en egen fil.
+- Använd hjälpmetoder för att få ner antalet kodrader. En vanlig rekommendation är max 15-20 rader per metod.
+- Endast C# konstruktioner som vi går igenom i aktuellt kmom och tidigare kmom får användas.
+- Kommentera endast metoder (undantag get- och setmetoder) med en kortfattad beskrivning om vad metoden gör. Lägg kommentaren ovanför metoden. **Inga andra kommentarer får förekomma i koden.**
+- All in- och utmatning ska ske i klassen **Menu**.
+
+
+### Menyalternativ
+
+- 1 - Visa all media
+- 2 - Lägg till media
+- 3 - Ta bort media
+- 4 - Spela upp media
+- 5 - Betygsätt media
+- e - Avsluta programmet
+
+
+### Arvshierarki och interface
+
+Följande ska ingå:
+
+- ett interface **IMedia** för det som alla sorters media kan göra
+- ett interface **IRateable** för media som kan betygsättas
+- en basklass **Media** som implementerar **IMedia**
+- en mellanliggande klass **Video** som ärver från **Media**, implementerar **IRateable** och har subklasserna **Movie** och **Series**
+- en subklass **Podcast** som ärver direkt från **Media**. Poddar kan inte betygsättas.
+
+
+#### Interface IMedia
+
+**IMedia** beskriver vad alla sorters media i MiniStream ska kunna göra. Interfacet ser ut så här och får inte ändras:
+
+```csharp title="Interfacet IMedia"
+public interface IMedia
+{
+    List<string> GetMediaInfo();
+    string GetInformation();
+    string Play();
+    string ToFileFormat();
+}
+```
+
+Det innehåller följande metoder:
+
+| Metod | Beskrivning |
+|---|---|
+| `List<string> GetMediaInfo()` | Returnerar en lista med mediets attribut som strängar med prompt och värde, till exempel `Titel: Teknikpodden` där "Titel: " är prompten och "Teknikpodden" är värdet och ligger först i listan. |
+| `string GetInformation()` | Returnerar mediets alla attribut som strängar med prompt och värde som en sträng separerade med kommatecken (", "). Strängen för podcast är uppbyggd enligt exemplet: `Titel: Teknikpodden, År: 2025, Programledare: Anna Svensson, Avsnitt: 42`. |
+| `string Play()` | Returnerar en sträng som beskriver att mediet spelas upp. Metoden ska överskuggas i subklasserna **Movie**, **Series** och **Podcast**. |
+| `string ToFileFormat()` | Returnerar en sträng för textfilen, se [Filhantering](#filhantering). |
+
+#### Interface IRateable
+
+**IRateable** beskriver en förmåga som bara en del media har. Därför ligger betygsättningen i ett eget interface i stället för i basklassen. Interfacet ska innehålla följande metoder och får inte ändras:
+
+| Metod | Beskrivning |
+|---|---|
+| `int GetRating()` | Returnerar betyget betyget, eller 0 om mediet inte är betygsatt. |
+| `bool Rate(int rating)` | Sätter betyget och returnerar `true` eller returnerar `false` och ändrar ingenting om betyget inte är inom det betygsintervall som gäller. |
+
+#### Basklass Media
+
+**Media** implementerar interfacet **IMedia** och innehåller det som är gemensamt för alla sorters media.
+
+<Figure
+    src={classdiagramMedia}
+    width="300px"
+/>
+
+- **_title** och **_year** är privata attribut.
+- **Media(string title, int year)** är konstruktorn.
+- **GetMediaInfo()** är *virtual* och returnerar en lista med titel och år, till exempel `Titel: Interstellar` och `År: 2014`.
+- **GetInformation()** anropar `GetMediaInfo()` och sätter ihop strängarna med `, ` emellan, till exempel `Titel: Interstellar, År: 2014`.
+- **Play()** är *virtual* och returnerar till exempel `Spelar upp Interstellar`.
+- **ToFileFormat()** är *virtual* och returnerar `<titel>;<år>`, till exempel `Testmedia;2020`.
+- **Prompts()** är en publik klassmetod som returnerar `List<string>`. Listan innehåller prompter för attributen titel och år, till exempel `Titel: ` och `År: `.
+
+
+#### Subklassen Podcast
+
+**Podcast** ärver direkt från **Media** och representerar poddar.
+
+- **_host** är programledarens namn och **_numberOfEpisodes** är antalet avsnitt.
+- **Podcast(string title, int year, string host, int numberOfEpisodes)**
+- **GetMediaInfo()** anropar `base.GetMediaInfo()` och lägger till programledare och antal avsnitt.
+- **Play()** returnerar till exempel `Spelar senaste avsnittet av Teknikpodden med Anna Svensson`.
+- **ToFileFormat()** returnerar strängen `PODCAST;` följt av `base.ToFileFormat()` och `;<programledare>;<antal avsnitt>`.
+- **Prompts()** är en publik klassmetod som gömmer basklassens metod därför blir metodhuvudet `public static new List<string> Prompts()`. Listan som returneras innehåller prompter för attributen titel, år, programledare och antal avsnitt". Tänk på att anropa basklassens metod för titel och år.  
+*Nyckelordet new används när en klass vill skapa en egen metod med samma namn som finns i basklassen. Den nya metoden ersätter inte den gamla, utan gömmer den.*
+
+#### Mellanliggande klass Video
+
+**Video** ärver från **Media** och implementerar **IRateable**. Klassen innehåller det som är gemensamt för allt videobaserat innehåll. Betygsintervallet ska vara mellan 1 och 5. Använd klasskonstanter för att representera gränserna.
+
+
+#### Subklassen Movie
+
+**Movie** ärver från **Video** och representerar filmer.
+
+#### Subklassen Series
+
+**Series** ärver från **Video** och representerar TV-serier.
+
+#### Krav på subklasser
+
+Sammanfattningsvis ska varje ärvande klass:
+
+- innehålla minst ett eget attribut
+- ha en egen konstruktor som explicit anropar basklassens konstruktor
+- ska överskugga metoder
+- använda `base.MetodNamn()` för att bygga vidare på basklassens resultat i stället för att duplicera kod
+
+
+### MediaFactory
+
+**MediaFactory** kommer du att få färdig och ska använda den utan att modifiera klassen. Information om hur du laddar ner den finns i kraven.
+
+**MediaFactory** är en statisk klass som gör om en lista med strängar till ett objekt. Det är den enda klassen som behöver veta vilka konkreta mediatyper som finns. Genom att lägga det här i en egen klass slipper både **MediaLibrary** och **Menu** vara beroende av klasserna i mediaarvshierarkin.
+
+| Medlem | Beskrivning |
+|---|---|
+| `static IMedia? CreateMedia(List<string> parts)` | Skapar rätt objekt utifrån det första elementet i listan. Returnerar `null` om typen är okänd eller uppgifterna är felaktiga. |
+| `static List<string> MediaPrompts(string type)` | Returnerar en lista med prompter för den mediatyp som erhålls via parameterlistan. |
+
+
+### MediaLibrary
+
+**MediaLibrary** kommer du att få färdig och ska använda den utan att modifiera klassen. Information om hur du laddar ner den finns i kraven.
+
+**MediaLibrary** håller alla sorters media i en `List<IMedia>` och ansvarar för att lägga till, ta bort, visa, spela upp och betygsätta media. Klassen ansvarar också för att spara och läsa media till och från fil.
+
+| Medlem | Beskrivning |
+|---|---|
+| `_mediaList` | Privat attribut av typen `List<IMedia>`. |
+| `_fileName` | Privat attribut med namnet på en textfil. |
+| `MediaLibrary(string fileName)` | Konstruktor. |
+| `bool Add(List<string> mediaData)` | Skapar ett media med **MediaFactory** och lägger till det. Listan har innehåller typen av media först, till exempel `PODCAST`, följt av titel, år etc, till exempel `Teknikpodden`, `2025`, `Anna Svensson`, `42`. Returnerar `false` om inget media kunde skapas.  |
+| `List<string> MediaPrompts(string type)` |  Returnerar en lista med promptar för den mediatypen som skickas in. |
+| `bool Remove(int number)` | Tar bort mediet med nummer `number` (1, 2, 3...) och returnerar `true`. Returnerar `false` om numret inte finns. |
+| `int GetCount()` | Returnerar antalet media. |
+| `string GetAllInformation()` | Returnerar en sträng med informationen om alla sorters media, en rad per media som numrerad från 1. |
+| `string Play(int number)` | Returnerar resultatet av `Play()` för mediet med nummer `number`, eller en tom sträng om numret inte finns. |
+| `bool Rate(int number, int rating)` | Betygsätter mediet med nummer `number`. Returnerar `false` om numret eller betyget är ogiltigt, eller om mediet inte implementerar **IRateable**. |
+| `void Load()` | Läser in textfilen med **FileHandler** och bygger upp mediaobjekt. |
+| `void Save()` | Sparar alla mediaobjekt till textfilen med **FileHandler**. |
+
+:::note
+**MediaLibrary** känner bara till interfacen och inte  klasserna i mediaarvshierarkin.
+:::
+
+### Menu
+
+**Menu** kommer du att få färdig och ska använda den utan att modifiera klassen. Information om hur du laddar ner den finns i kraven.
+
+**OBS!** All in- och utmatning ska ske i klassen **Menu**.
+
+**Menu** känner bara till **MediaLibrary** och anropar dess metoder. **Menu** innehåller den publika metoden `Run()` som kör igång menyn samt privata hjälpmetoder.
+
+
+#### Filhantering
+
+Programmet ska läsa in informationen i textfilen vid uppstart och skapa objekt utifrån informationen i filen. När programmet avslutas så sparas alla objekt ner i textfilen igen. Använd den färdiga klassen **FileHandler** från **Dice100**.
+
+Varje rad börjar med typen, följt av titel och år. Därefter följer de attribut som tillkommer längre ner i hierarkin, i samma ordning som klasserna ärver.
+
+```text title="media.txt"
+PODCAST;Teknikpodden;2025;Anna Svensson;42
+MOVIE;Inception;2010;<attribut som du lägger till>;...
+SERIES;Breaking Bad;2008;<attribut som du lägger till>;...
+```
+
+
+### Huvudprogrammet
+
+Huvudprogrammet, **Program.cs**, ska vara kort. Det skapar ett **MediaLibrary**-objekt, läser in filen, startar menyn och sparar när menyn avslutas.
+
+```csharp title="Pseudokod för huvudprogrammet"
+// Skapa ett MediaLibrary-objekt med filnamnet "media.txt"
+// Starta menyn med Menu.Run(library)
+```
+
+## Krav
+
+:::note
+**Jätteviktigt** att du gör dessa krav i rätt ordning, först 1, sen 2...  
+Du arbetar i `kmom05`-katalogen.  
+Du testar varje klass i huvudprogrammet.  
+Du gör en push efter varje krav för att visa din progression. Minimum bör vara 10 relevanta commits. För få commits resulterar i ett **U**.
+:::
+
+1. Skapa strukturen först. Du skapar ett konsolprojekt **MiniStream** i `kmom05`-katalogen. Klasserna lägger du i `MiniStream/src`.
+
+1. Skapa interfacet **IMedia**.
+
+1. Skapa klassen **Media** som implementerar interfacet **IMedia**. Testa klassen i huvudprogrammet (Program.cs).
+
+    <details>
+
+    <summary>
+
+    **Exempel på tester av Media i huvudprogrammet**
+
+    </summary>
+
+    ```csharp title="Testa Media i Program.cs"
+    using MiniStream.src;
+
+    Media media = new Media("Testmedia", 2020);
+    Console.WriteLine(media.GetInformation());
+    Console.WriteLine(media.Play());
+    Console.WriteLine(media.ToFileFormat());
+
+    // Kolla prompterna från Media och mata in 
+    List<string> mediaPrompts = Media.Prompts();
+    List<string> mediaData = new List<string>();
+    foreach (string prompt in mediaPrompts)
+    {
+        Console.Write(prompt);
+        string input = Console.ReadLine() ?? "";
+        mediaData.Add(input);
+    }
+    media = new Media(mediaData[0], int.Parse(mediaData[1]));
+    Console.WriteLine(media.GetInformation());
+    ```
+
+    På motsvarande sätt kan du testa all funktionalitet i klassen.
+
+    </details>
+
+1. Skapa subklassen **Podcast**. Testa all funktionalitet i huvudprogrammet. Kontrollera särskilt att `GetInformation()` och `ToFileFormat()` innehåller både basklassens och subklassens information. Kontrollera även att `Prompts()` får med prompter från både basklass och subklass.
+
+1. Skapa den mellanliggande klassen **Video** som implementerar **IRateable**. Testa all funktionalitet i huvudprogrammet, både giltiga och ogiltiga betyg.
+
+1. Skapa subklassen **Movie** och testa funktionaliteten.
+
+1. Skapa subklassen **Series** och testa funktionaliteten.
+
+1. Testa polymorfism. Tips: deklarera variabel av typen `IMedia` och referera till olika objekt.
+
+1. Ladda ner klassen **MediaFactory** med `task download-code -- kmom05/MediaFactory.cs` och flytta filen från katalogen `kmom05/codeExamples` till src-katalogen i ditt konsolprojekt. Titta igenom klassen och ta reda på vad den gör.
+
+1. Ladda ner klassen **MediaLibrary** med `task download-code -- kmom05/MediaLibrary.cs`. Lägg klassen i src-katalogen i ditt konsolprojekt. Titta igenom klassen och ta reda på vad den gör. Skapa filen `media.txt` med innehållet i exemplet ovan med attributen du lagt till. Testa att läsa från fil, lägg till en media med metoden `Add()` och spara till fil.
+
+1. Ladda ner klassen **Menu** med `task download-code -- kmom05/Menu.cs`. Lägg klassen i src-katalogen i ditt konsolprojekt. Titta igenom klassen och ta reda på vad den gör. 
+
+1. Skriv huvudprogrammet enligt pseudokoden ovan.
+
+1. Skapa ett klassdiagram med alla klasser och interface och dess relationer. Det räcker med namn på klasser och interface.  
+Spara diagrammet som `classdiagram.pdf` eller `classdiagram.png` i katalogen `kmom05`.
+
+1. Testkör MiniStream manuellt så att alla menyalternativ funkar. Kontrollera att medier uppdateras när du lägger till och tar bort dem. Kontrollera att filen har rätt innehåll när programmet avslutats.
+
+## Debuggning med fil
+
+För att debugga i VS Code med textfilen `media.txt` lägg till följande i `MiniStream.csproj`.
+
+```csharp
+  ...
+  <ItemGroup>
+    <None Include="media.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
+```
+
+Nu kopieras `media.txt` till `bin/debug/net10.0` och kan läsas in och du kan se vad som händer.
+
+## Demo på MiniStream - EJ KLAR KOMMER ONSDAG ELLER TORSDAG
+
+Så här kan det se ut när det är klart. Kommer senare.
+
+<YouTube
+    id=""
+    title="Så här kan MiniStream se ut."
+/>
+
+## Inlämning
+
+- Ta bort debugutskrifter och onödiga kommentarer.
+- Rensa bort alla varningar.
+- Glöm inte klassdiagrammet.
+
+## Tester - EJ KLARA KOMMER ONSDAG ELLER TORSDAG
+
+**OBS Använd de automatiska testerna när du är klar!**
+
+Testerna testar enbart strukturen och något enstaka krav. Du förväntas själv testa ditt program och se till att det följer kraven.
+
+```bash title="Hämta enhetstesterna:"
+task download-tests -- kmom05
+```
+
+Mer detaljerade tester kommer att köras i samband med rättning.
+
+## Tips från coachen
+
+Felsöka med hjälp av utskrifter av `Console.WriteLine()`. Använd gärna debugger i VS Code.
+
+Sätt en brytpunkt i `GetMediaInfo()` i **Movie** och stega igenom `GetInformation()`. Då ser du hur anropen går upp och ner i hierarkin.
+
+Glöm inte att använda 'dotnet format' för att formatera din kod.
+
+Lycka till och hojta till i csharp-kanalen på Discord om du behöver hjälp!
+
+<LinkCard 
+  title="Tillbaka till - Kmom05"
+  href="/kmom/kmom05/#uppgifter"
+/>
