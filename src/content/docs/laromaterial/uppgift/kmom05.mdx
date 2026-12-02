@@ -145,7 +145,7 @@ Det innehåller följande metoder:
 - **_host** är programledarens namn och **_numberOfEpisodes** är antalet avsnitt.
 - **Podcast(string title, int year, string host, int numberOfEpisodes)**
 - **GetMediaInfo()** anropar `base.GetMediaInfo()` och lägger till programledare och antal avsnitt.
-- **Play()** returnerar till exempel `Spelar senaste avsnittet av Teknikpodden med Anna Svensson`.
+- **Play()** returnerar till exempel `Spelar upp Teknikpodden, senaste avsnittet med Anna Svensson.`.
 - **ToFileFormat()** returnerar strängen `PODCAST;` följt av `base.ToFileFormat()` och `;<programledare>;<antal avsnitt>`.
 - **Prompts()** är en publik som returnerar en lista med prompter, en för varje attribut som användaren ska fylla i
   när hen lägger till en podd. Metodhuvudet blir:  
