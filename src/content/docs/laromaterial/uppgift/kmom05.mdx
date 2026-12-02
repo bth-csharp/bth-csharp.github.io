@@ -147,8 +147,18 @@ Det innehåller följande metoder:
 - **GetMediaInfo()** anropar `base.GetMediaInfo()` och lägger till programledare och antal avsnitt.
 - **Play()** returnerar till exempel `Spelar senaste avsnittet av Teknikpodden med Anna Svensson`.
 - **ToFileFormat()** returnerar strängen `PODCAST;` följt av `base.ToFileFormat()` och `;<programledare>;<antal avsnitt>`.
-- **Prompts()** är en publik klassmetod som gömmer basklassens metod därför blir metodhuvudet `public static new List<string> Prompts()`. Listan som returneras innehåller prompter för attributen titel, år, programledare och antal avsnitt". Tänk på att anropa basklassens metod för titel och år.  
-*Nyckelordet new används när en klass vill skapa en egen metod med samma namn som finns i basklassen. Den nya metoden ersätter inte den gamla, utan gömmer den.*
+- **Prompts()** är en publik som returnerar en lista med prompter, en för varje attribut som användaren ska fylla i
+  när hen lägger till en podd. Metodhuvudet blir:  
+  `public static new List<string> Prompts()`  
+  Listan ska innehålla prompter för titel, år, programledare och antal avsnitt. Titel och år finns redan i
+  Media.Prompts(), så skriv inte dem igen. Börja med att hämta basklassens lista och lägg sedan till Podcasts egna
+  prompter.   
+  *Eftersom metoden är statisk finns det inget objekt att anropa base på. Anropa i stället basklassen med dess namn: `Media.Prompts()`.  
+  Varför new och inte override? virtual och override fungerar bara för metoder som tillhör ett objekt, där rätt version
+  väljs när programmet körs beroende på objektets typ. En statisk metod tillhör klassen och inte något objekt, så den
+  kan inte vara virtual. När Podcast ändå vill ha en egen Prompts() med samma namn används new. Den nya metoden gömmer
+  basklassens version, så `Podcast.Prompts()` ger podcastens lista och `Media.Prompts()` ger fortfarande basklassens. Utan
+  **new** fungerar koden men kompilatorn varnar (CS0108).*  
 
 #### Mellanliggande klass Video
 
@@ -175,7 +185,7 @@ Sammanfattningsvis ska varje ärvande klass:
 
 ### MediaFactory
 
-**MediaFactory** kommer du att få färdig och ska använda den utan att modifiera klassen. Information om hur du laddar ner den finns i kraven.
+**MediaFactory** kommer du att få färdig. Metoderna `CreateMedia`, `CreatePodcast` och `MediaPrompt` får inte ändras. Däremot behöver uppdatera `CreateMovie` och `CreateSeries` så att de passar din konstruktor i **Movie** respektive **Series**. Information om hur du laddar ner den finns i kraven.
 
 **MediaFactory** är en statisk klass som gör om en lista med strängar till ett objekt. Det är den enda klassen som behöver veta vilka konkreta mediatyper som finns. Genom att lägga det här i en egen klass slipper både **MediaLibrary** och **Menu** vara beroende av klasserna i mediaarvshierarkin.
 
@@ -299,7 +309,8 @@ Du gör minst en commit efter varje krav för att visa din progression. Minimum 
 
 1. Testa polymorfism. Tips: deklarera variabel av typen `IMedia` och referera till olika objekt.
 
-1. Ladda ner klassen **MediaFactory** med `task download-code -- kmom05/MediaFactory.cs` och flytta filen från katalogen `kmom05/codeExamples` till src-katalogen i ditt konsolprojekt. Titta igenom klassen och ta reda på vad den gör.
+1. Ladda ner klassen **MediaFactory** med `task download-code -- kmom05/MediaFactory.cs` och flytta filen från katalogen `kmom05/codeExamples` till src-katalogen i ditt konsolprojekt. Titta igenom klassen och ta reda på vad den gör.  
+Metoderna `CreateMovie` och `CreateSeries` utgår från exempelattribut och måste uppdateras så att de matchar dina konstruktorer och ordningen i `ToFileFormat()`. Kontrollera med en egen rad i media.txt att inläsning och sparning ger samma innehåll.
 
 1. Ladda ner klassen **MediaLibrary** med `task download-code -- kmom05/MediaLibrary.cs`. Lägg klassen i src-katalogen i ditt konsolprojekt. Titta igenom klassen och ta reda på vad den gör. Skapa filen `media.txt` med innehållet i exemplet ovan med attributen du lagt till. Testa att läsa från fil, lägg till en media med metoden `Add()` och spara till fil.
 
