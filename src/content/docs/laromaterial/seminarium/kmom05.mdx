@@ -39,19 +39,19 @@ public class Base
 
     public Base(int a = 0)
     {
-    this._a = a;
-    this._b = "hello";
-    this.C = false;
+      this._a = a;
+      this._b = "hello";
+      this.C = false;
     }
 
     public int GetA()
     {
-    return this._a;
+      return this._a;
     }
 
     public virtual string GetString()
     {
-    return "Base";
+      return "Base";
     }
 }
 
@@ -66,27 +66,27 @@ public class Sub: Base
 
     public Sub(int nr)
     {
-    this._nr = nr;
-    this._str = "hi";
-    this.Ok = true;
-    this._b = "nice";
+      this._nr = nr;
+      this._str = "hi";
+      this.Ok = true;
+      this._b = "nice";
     }
 
     public Sub(string str = "bye"): base(22)
     {
-    this._nr = 99;
-    this._str = str;
-    this.Ok = true;
+      this._nr = 99;
+      this._str = str;
+      this.Ok = true;
     }
 
     public int GetNr()
     {
-    return this._nr;
+      return this._nr;
     }
 
     public override string GetString()
     {
-    return "Sub";
+      return "Sub";
     }
 }
 
@@ -94,7 +94,7 @@ public class Sub: Base
 
 Anta vidare att objekt skapas genom `Sub objOne = new Sub();` och `Sub objTwo = new Sub(88);`  
 
-1. Vilket innehåll har medlemsvariablerna i objekten som nås via variablerna `sub1` respektive `sub2`?  
+1. Vilket innehåll har medlemsvariablerna i objekten som nås via variablerna `objOne` respektive `objTwo`?  
 
 1. Anta följande alternativ  
   a) `Base x = new Base();`  
@@ -107,7 +107,7 @@ Avgör slutligen om metoden GetNr() respektive metoden GetA() kan anropas från 
 
 ## <Icon name="seti:csharp" class="inline-icon" label="Write code" /> Praktisk uppgift  
 
-Börja med att planera er lösning, vilken kod behövs och vilka datatyper er data kommer ha i de olika stegen. Efter ni har en plan, skriv koden. Använd frågorna nedanför för att planera koden ni behöver för att lösa uppgiften.  
+Börja med att planera er lösning, vilken kod som behövs och vilka datatyper er data kommer ha i de olika stegen. När ni har en plan, skriv koden. Använd frågorna nedan för att planera koden ni behöver för att lösa uppgiften.  
 
 - Går det att identifiera delproblem som kan lösas för att testa tidigt?
   - Vilka delproblem i så fall?
