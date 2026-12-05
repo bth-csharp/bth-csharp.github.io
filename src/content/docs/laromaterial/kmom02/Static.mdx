@@ -1,0 +1,61 @@
+
+
+
+# Klassmedlemmar med static
+
+Hittills har vi arbetat med attribut och metoder som tillhör enskilda objekt. När vi skapar två objekt får varje objekt sina egna attribut och sitt eget tillstånd.
+
+Ibland vill vi däremot lagra information som ska delas av alla objekt i en klass. Då använder vi nyckelordet **static**.
+
+## Statiska attribut
+
+Ett statiskt attribut tillhör klassen istället för objekten.
+
+```csharp
+public class Student
+{
+    private static int _studentCount = 0;
+
+    public Student()
+    {
+        _studentCount++;
+    }
+}
+```
+
+Om vi skapar tio objekt av klassen `Student` finns det fortfarande bara ett enda `_studentCount` som delas av samtliga objekt.
+
+## Statiska metoder
+
+På samma sätt kan en metod vara statisk.
+
+```csharp
+public static int Add(int a, int b)
+{
+    return a + b;
+}
+```
+
+Statiska metoder anropas på klassen istället för på ett objekt.
+
+```csharp
+Calculator.Add(5, 3);
+```
+
+## När används static?
+
+`static` används när data eller funktionalitet hör till klassen som helhet istället för till ett specifikt objekt.
+
+Typiska användningsområden är:
+
+- Räknare som håller reda på hur många objekt som skapats.
+- Hjälpmetoder som utför beräkningar.
+- Gemensamma värden som delas av alla objekt.
+
+
+## Sammanfattning
+
+- Vanliga attribut och metoder tillhör objekt.
+- Statiska attribut och metoder tillhör klassen.
+- Statiska medlemmar delas av alla objekt av samma klass.
+- I klassdiagram visas statiska medlemmar med understruken text.
