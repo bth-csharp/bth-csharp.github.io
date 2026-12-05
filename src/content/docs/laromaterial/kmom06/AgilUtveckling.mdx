@@ -1,11 +1,23 @@
 ---
 title: "Olika metoder för mjukvaruutveckling"
 description: Olika metoder för mjukvaruutveckling
-sidebar:
-    order: 3
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
 ---
 
 import Figure from '@components/CustomFigure.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
 
 Det finns olika metoder för att stödja utvecklingsteam med mjukvaruutveckling. Metoderna ska hjälpa teamet att strukturera arbetet och leverera rätt saker till en bra kvalitet. Det är dessutom till för att kommunicera med chefer, kravställare och kunder.
 
@@ -22,6 +34,7 @@ import Vattenfallsmetoden from '@assets/img/kmom06/Vattenfallsmetoden.jpg';
 
 <Figure
     src={Vattenfallsmetoden}
+    width="500px"
     caption="Vattenfallsmodellen"
 />
 
@@ -58,13 +71,14 @@ import ExempelKanbantavla from '@assets/img/kmom06/kanban.jpg';
 
 <Figure
     src={ExempelKanbantavla}
+    width="500px"
     caption="Exempel på en kanbantavla"
 />
 
 
 #### Tasks i Kanban
 
-Hur tar vi då fram bra tasks? Jo, genom att utgå från ett mål, en uppgift eller ett krav. Är kravet lite större så delar vi upp den i flera tasks. Det är bra om en task har en titel, en beskrivning och att den tar max 1-2 dagar. Om vi tar exemplet med vår bank, så kan skapa klassen **BankAccount** vara en task men den ska dessutom testas. Därför är det bra om det blir två tasks; en för att skapa klassen och en för att testa klassen. Försök att göra tasks som är så oberoende som möjligt.
+Hur tar vi då fram bra tasks? Jo, genom att utgå från ett mål, en uppgift eller ett krav. Är kravet lite större så delar vi upp det i flera tasks. Det är bra om en task har en titel, en beskrivning och att den tar max 1-2 dagar. Om vi tar exemplet med vår bank, så kan skapa klassen **BankAccount** vara en task men den ska dessutom testas. Därför är det bra om det blir två tasks; en för att skapa klassen och en för att testa klassen. Försök att göra tasks som är så oberoende som möjligt.
 
 
 ### Vad innebär iterativ utveckling?
@@ -92,3 +106,8 @@ Nu har vi tittat på mer mjukvaruutveckling:
 - agil utveckling, läs mer på [Wikipedia](https://sv.wikipedia.org/wiki/Agil_systemutveckling) om du vill
 - Scrum, läs mer på [Wikipedia](https://sv.wikipedia.org/wiki/Scrum) om du vill
 - Kanban, läs mer på [Wikipedia](https://sv.wikipedia.org/wiki/Kanban) om du vill
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#artiklar"
+/>

@@ -24,20 +24,18 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 import var1Image from '@assets/img/kmom01/infoUserHW.png';
 
-:::danger
-Materialet är inte klart. Avvakta!
-:::
-
 I detta kursmoment tittar vi på fler begrepp inom objektorienterad programmering som
-abstrakta klasser och abstrakta metoder och enhetstester med NUnit.
+abstrakta klasser och abstrakta metoder. Vi kommer också att titta på hur vi kan testa våra klasser med enhetstester (NUnit).
 
-{/*
+
 ## Förberedelser
 
 Innan du börjar med kmom06 så behöver du ha jobbat igenom [Kmom05](/kmom/kmom05).
 
-:::danger
+:::note
 Du har förkunskaper som motsvarar innehållet i Kmom05.
+
+Du har skapat en ny inlämningsbranch för kmom06, vilket var sista stegen i inlämningen av en PR. Se [Gör en PR - Sista stegen](/laromaterial/instruktion/gor-en-pr/#sista-stegen-pr).
 :::
 
 :::note
@@ -49,7 +47,6 @@ task download-all
 task create-dirs
 Gör git add, commit och push på ändringarna!
 ```
-
 :::
 
 ## Läs & Studera
@@ -61,11 +58,13 @@ Här kan du på egen hand studera och förbereda dig inför övningar och uppgif
 
 <Steps>
 
-1. Lär dig om kodanalys i artikeln [Kodanalys](/laromaterial/kmom06/kodanalys). Artikeln ger exempel på dålig kod och bra kod och beskriver skillnaden.
+1. Läs om abstrakta klasser och metoder i artikeln [Introduktion till abstrakta klasser](/laromaterial/kmom06/introabstraktklass).
 
-1. Läs och jobba igenom [Kapitel 3 - Mer objektorientering](/laromaterial/ooguide/kap3/) i guiden [Kom igång med objektorienterad programmering i C#](/laromaterial/ooguide/).
+1. Läs om enhetstestning i artikeln [Introduktion till enhetstestning](/laromaterial/kmom06/introtestning).
 
 1. Lär dig mer om skillnaden på `const` och `readonly` i artikeln [Skillnad på const och readonly](/laromaterial/kmom06/constvsreadonly).
+
+1. Lär dig om kodanalys i artikeln [Kodanalys](/laromaterial/kmom06/kodanalys). Artikeln ger exempel på dålig kod och bra kod och beskriver skillnaden.
 
 1. Lär dig mer om mjukvaruutveckling i artikeln [Olika metoder för mjukvaruutveckling](/laromaterial/kmom06/agilutveckling).
 
@@ -77,11 +76,9 @@ Här kan du på egen hand studera och förbereda dig inför övningar och uppgif
 
 1. Titta gärna igenom artikeln [Introduktion till rekursion](/laromaterial/kmom06/recursion).
 
-1. Läs och jobba igenom artikeln om enhetstester med C# och NUnit [C# - testning del 2](/laromaterial/kmom05/testningdel2).
+1. Läs och jobba igenom [Kapitel 3 - Mer objektorientering](/laromaterial/ooguide/kap3/) i guiden [Kom igång med objektorienterad programmering i C#](/laromaterial/ooguide/).
 
 1. Lär dig mer om att läsa och skriva JSON data till filer i [Filer med JSON data](/laromaterial/kmom06/filejson). Vi tittar också på intern klass.
-
-1. Läs och jobba igenom artikeln om kodtäckning med [.NET reportgenerator](/laromaterial/kmom05/kodtackning).
 
 </Steps>
 
@@ -95,8 +92,13 @@ Kort före seminariet skickas en länk till de uppgifter och frågor som vi komm
 
 Läs [om seminarier](/laromaterial/seminarium/).
 
-Jobba igenom [seminarium kmom06](/laromaterial/seminarium/kmom). Det görs på onsdagens lektion.
+<Steps>
 
+1. Dagen innan släpps teoridelen av veckans seminarium [här](/laromaterial/seminarium/kmom).
+
+1. Jobba igenom [seminarium kmom06](/laromaterial/seminarium/kmom). Det görs på onsdagens lektion och släpps därför kort innan den.
+
+</Steps>
 
 ## Övningar & Uppgifter
 
@@ -106,9 +108,7 @@ Jobba igenom [seminarium kmom06](/laromaterial/seminarium/kmom). Det görs på o
 
 <Steps>
 
-1. Läs och jobba igenom innehållet i artikeln om enhetstester och NUnit från ett tidigare kursmoment [C# - testning](/laromaterial/kmom02/testningdel1).
-
-1. Läs och jobba igenom artikeln [Automatiskt dokumentera C# kod](/laromaterial/kmom06/autodocstrings) för att lära dig automatgenerera XML-kommentarerna som dokumenterar din C# kod.
+1. Läs och jobba igenom innehållet i artikeln om enhetstester och NUnit  [C# - testning](/laromaterial/kmom06/testningdel1).
 
 </Steps>
 
@@ -116,14 +116,20 @@ Jobba igenom [seminarium kmom06](/laromaterial/seminarium/kmom). Det görs på o
 
 <Steps>
 
+1. Läs mer om testning och jobba igenom artikeln [C# - testning del 2](/laromaterial/kmom06/testningdel2).
+
+1. Läs och jobba igenom artikeln [Automatiskt dokumentera C# kod](/laromaterial/kmom06/autodocstrings) för att lära dig automatgenerera XML-kommentarerna som dokumenterar din C# kod.
+
 1. Läs och jobba igenom artikeln [Filer - läs och skriv asynkront](/laromaterial/kmom06/asyncfile) för att lära dig att läsa och skriva asynkront till filer.
+
+1. Läs och jobba igenom artikeln om kodtäckning med [.NET reportgenerator](/laromaterial/kmom06/kodtackning).
 
 </Steps>
 
 
 ### Uppgifter
 
-Följande uppgifter skall utföras självständigt och utan hjälpmedel. Resultatet skall redovisas enligt [Resultat & Redovisning](#resultat--redovisning).
+Följande uppgifter skall utföras självständigt och utan hjälpmedel. Resultatet skall redovisas.
 
 :::danger
 Varje uppgift ska lösas med de C# konstruktioner som vi går igenom i respektive kmom.
@@ -133,7 +139,7 @@ Varje uppgift ska lösas med de C# konstruktioner som vi går igenom i respektiv
 
 1. På Canvas, gör quizzet `Kmom06 quiz`.
 
-1. Uppgiften är att refaktorera planeringsverktyget **MyPlanner** från kmom05, se [**MyPlanner2**](/laromaterial/uppgift/kmom06) och lägga till enhetstester.
+1. Uppgiften kommer senare. Blir mindre än kmom06.
 Spara alla filer under `kmom06`.
 
 </Steps>
@@ -143,30 +149,31 @@ Spara alla filer under `kmom06`.
 
 Läs [instruktionen om hur du skall redovisa](/laromaterial/instruktion/resultat-och-redovisning).  
 
-Utöver en vanlig inlämning ska du också göra en [Pull Request](/laromaterial/instruktion/gor-en-pr). Titta speciellt på kapitel [PR kmom06](/laromaterial/instruktion/gor-en-pr#pr-kmom06) för att tolka resultatet.
+Utöver en vanlig inlämning ska du också göra en [Pull Request](/laromaterial/instruktion/gor-en-pr).
 
-Gör en inlämning i **Canvas** med länken till din PR.
 
 ## Målet med kmom06
 
 Efter att ha jobbat igenom kmom06 så bör du kunna:
 
-* mer om abstrakta klasser och abstrakta metoder
-* skriva enhetstester med NUnit
-* skillnaden på const och readonly
-* dokumentera din kod
+- mer om abstrakta klasser och abstrakta metoder
+- skriva enhetstester med NUnit
+- skillnaden på const och readonly
+- mer om kodanalys
+  - se kritiskt på din kod och göra kodanalys
+  - använda inbyggda kodanalysen i .NET
+- mer om mjukvaruutveckling
+  - vattenfallsmetoden
+  - agilutveckling
+  - Kanban
 
 Om du gjort extra så kan du även:
 
-* mer om kodanalys
-  * se kritiskt på din kod och göra kodanalys
-  * använda inbyggda kodanalysen i .NET
-* mer om mjukvaruutveckling
-  * vattenfallsmetoden
-  * agilutveckling
-  * Kanban
-* mer om att läsa och skriva till fil asynkront med **StreamReader** och **StreamWriter**
-*/}
+- lite om rekursion
+- dokumentera din kod- dokumentera din kod
+- läsa och skriva JSON data till filer
+- mer om att läsa och skriva till fil asynkront med **StreamReader** och **StreamWriter**
+- lite om kodtäckning vid enhetstestning och testad ett verktyg för det
 
 <LinkCard 
   title="Tillbaka till startsidan"

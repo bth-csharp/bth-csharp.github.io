@@ -15,19 +15,24 @@ head:
           inset-inline-start: 0px;};}
 ---
 
+import Figure from '@components/CustomFigure.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+import classdiagramAnimal from '@assets/img/kmom06/classdiagramAnimal.png';
+
 ## Vanlig basklass och abstrakt basklass
 
-En vanlig basklass i C# kan instansieras (new), innehålla implementerad funktionalitet och subklasser kan ärva från basklassen och utöka basklassen. En vanlig basklass erbjuder med virtual subklassen att implementera eller utöka basklassens metod men det är bara ett erbjudande.
+En vanlig basklass i C# kan instansieras (new) och innehålla implementerad funktionalitet. Subklasser kan ärva från basklassen och utöka basklassen. En vanlig basklass erbjuder, genom virtual, subklasser möjligheten att själva implementera metoder. Subklassen överskuggar bas-klassens metod och har möjlighet att anropa bas-klassen version.
 
-En abstrakt basklass kan inte instansieras och subklasser måste ärva den för att implementera den abstrakta basklassen. En abstrakt basklass kan innehålla både färdiga metoder och abstrakta metoder (utan implementation). Subklassen som ärver en abstrakt basklass måste implementera basklassens abstrakta metoder.
+En **abstrakt basklass** kan inte instansieras. En abstrakt basklass kan innehålla både färdiga metoder och **abstrakta metoder** (utan implementation).  Subklass som ärver en abstrakt basklass måste implementera basklassens abstrakta metoder.
 
-Syftet med en vanlig basklass är att återanvända kod medan syftet med en abstrakt basklass är att definiera en struktur.
+En abstrakt klass är som en "blandning" mellan en vanlig basklass och ett interface. Den kan innehålla både färdig funktionalitet och krav på funktionalitet.
 
 ## Interface och abstrakt basklass
 
 Ett interface är ett kontrakt mellan två klasser och innehåller bara metodsignaturer. En klass kan implementera flera interface. Ett interface kan inte instansieras. Använd ett interface när du beskriver beteende och har flera olika typer som ska kunna göra samma sak.
 
-En abstrakt klass kan inte heller instansieras och innehåller både färdig kod och krav genom abstrakta metoder. Använd en abstrakt klass när du har en gemensam grund och vill återanvända kod.
+En abstrakt klass kan inte heller instansieras men innehåller både färdig kod och krav genom abstrakta metoder. Använd en abstrakt klass när du har en gemensam grund och vill återanvända kod.
 
 Enkel minnesregel är:
 
@@ -39,27 +44,24 @@ Sammanfattningsvis är:
 - Interface = krav utan implementation
 - Abstrakt klass = blandning av krav och färdig kod
 - Interface → flera per klass
-- Abstrakt klass → endast en
+- Abstrakt klass → endast en per klass
 
 
 ## Exempel med abstrakt basklass
 
-Animal är en abstrakt basklass.
-Cat och Dog ärver från Animal.
-AnimalHandler arbetar endast mot typen Animal och känner inte till Cat eller Dog.
-Menu har en AnimalHandler och dess relation är aggregation. Menu känner inte till några djurklasser alls och har alltså ingen relation med Animal eller dess subklasser.
-Menu får sin AnimalHandler i konstruktorn, ett design mönster som kallas "dependency injection". 
-**Dependency Injection (DI)** är ett sätt att hantera beroenden mellan klasser.
-Istället för att en klass själv skapar de objekt den behöver, får den dem tilldelade utifrån.
-Det gör att koden blir:
-- mindre hårt kopplad
-- lättare att ändra
-- enklare att testa
+**Animal** är en abstrakt basklass.  
+**Cat** och **Dog** ärver från **Animal**.  
+**AnimalHandler** arbetar endast mot typen **Animal** och känner inte till **Cat** eller **Dog**.  
+
 En klass fokuserar på vad den ska göra, inte hur dess beroenden skapas.
 
-### Arvshierarkin 
+### Arvshierarkin
 
-Vi börjar med att implementera basklassen **Animal** i arvshierarkin och gör den abstrakt.
+Vi skapar en arvshierarki med basklassen **Animal** och subklasserna **Dog** och **Cat**.
+
+#### Basklassen Animal
+
+Vi börjar med att implementera basklassen **Animal** i arvshierarkin och gör den abstrakt. Vi gör dessutom metoden `MakeSound()` abstrakt och tvingar därmed subklasserna att implementera `MakeSound()`.
 
 ```csharp title="Den abstrakta basklassen Animal"
 public abstract class Animal
@@ -75,7 +77,9 @@ public abstract class Animal
 }
 ```
 
-Nu implementerar vi den abstrakta basklassen med två subklasser **Cat** och **Dog**.
+#### Subklassen Cat
+
+Nu implementerar vi subklassen **Cat**.
 
 ```csharp title="Subklassen Cat"
 public class Cat : Animal
@@ -87,77 +91,63 @@ public class Cat : Animal
         Cat._catCounter++;
     }
 
-    public static int GetNoOfCats()
+    public static int GetCatCounter()
     {
         return Cat._catCounter;
     }
 
     public override void MakeSound()
     {
-        Console.WriteLine($"{Name} säger: Mjau!");
+        Console.WriteLine("Mjau!");
     }
 }
 ```
 
+#### Subklassen Dog
+
+Nu implementerar vi subklassen **Dog**.
+
 ```csharp title="Subklassen Dog"
 public class Dog : Animal
 {
-	private string _breed;
+    private bool _breed;
 
-	public Dog(string name, string breed) : base(name)
+    public Dog(string name, bool breed) : base(name)
     {
         this._breed = breed;
     }
 
     public override void MakeSound()
     {
-        Console.WriteLine($"{Name} säger: Voff!");
+        Console.WriteLine("Voff!");
     }
 }
 ```
 
+Testa gärna att låta bli att implementera `MakeSound()` i klassen **Dog** för att se hur kompileringsfelet ser ut.
+
 ### Handlern
 
-Vi fortsätter med att implementera en handler **AnimalHandler** som hanterar djuren.
+En handler-klass ansvarar för en viss typ av arbete så att andra klasser slipper känna till detaljerna. En handler-klass följer principen **separation of concerns**. Den samlar kod för en specifik uppgift, till exempel filhantering som vi redan gjort i **FileHandler**, så att resten av programmet blir enklare att förstå, testa och underhålla.
+
+Vi fortsätter med att implementera en handler med namnet **AnimalHandler** som hanterar djuren.
 
 ```csharp title="Klassen AnimalHandler"
 public class AnimalHandler
 {
-    private List<Animal> animals = new();
+    private List<Animal> _animals = new List<Animal>();
 
     public void AddAnimal(Animal animal)
     {
-        animals.Add(animal);
+        this._animals.Add(animal);
     }
 
     public void ShowAnimals()
     {
-        foreach (Animal animal in animals)
+        foreach (Animal animal in this._animals)
         {
             animal.MakeSound();
         }
-    }
-}
-```
-
-### Meny
-
-Nu implementerar vi en klass **Menu** som hanterar in- och utmatning och har en handler. Handlern **AnimalHandler** skapas i huvudprogrammet och skickas in då ett objekt av klassen **Menu** skapas.
-
-```csharp title="Klassen Menu" 
-public class Menu
-{
-    private AnimalHandler _handler;
-
-    public Menu(AnimalHandler handler)
-    {
-        this._handler = handler;
-    }
-
-    public void Start()
-    {
-        Console.WriteLine("Alla djur:");
-        _handler.ShowAnimals();
     }
 }
 ```
@@ -168,64 +158,37 @@ Så här använder vi klasserna i huvudprogrammet:
 AnimalHandler handler = new AnimalHandler();
 
 handler.AddAnimal(new Cat("Misse"));
-handler.AddAnimal(new Dog("Fido"));
+handler.AddAnimal(new Dog("Fido", false));
 handler.AddAnimal(new Cat("Simba"));
 
-Menu menu = new Menu(handler);
+Console.WriteLine("Alla djur:");
+handler.ShowAnimals();
 
-menu.Start();
 ```
 
 ### Klassdiagram
 
-```text
-        Animal
-           ^
-           |
-    +------+------+
-    |             |
-   Cat           Dog
+Så här ser klassdiagrammet för exemplet ut:
 
-AnimalHandler
-  |
-  +-- List<Animal>
+<Figure
+    src={classdiagramAnimal}
+    width="450px"
+    caption="Arv med den abstrakta basklassen Animal och subklasserna Dog och Cat samt en handler AnimalHandler."
+/>
 
-Menu
-  |
-  +-- AnimalHandler
-```
+## Sammanfattning
 
-### Beroenden
+En vanlig basklass används för att dela och återanvända gemensam kod och data mellan relaterade klasser.
 
-```text
-Menu ---> AnimalHandler ---> Animal
-                             ^     ^
-                             |     |
-                            Cat   Dog
-```
+En abstrakt basklass används för att definiera en gemensam struktur och ett gemensamt beteende, samtidigt som den kan innehålla återanvändbar kod.
 
-## Sammanfattning 
+| Typ	| Huvudsyfte |
+|-------|------------|
+|Vanlig basklass	| Dela gemensam kod och data |
+|Abstrakt basklass	| Dela gemensam kod och samtidigt tvinga fram en gemensam struktur |
+|Interface	| Definiera ett kontrakt utan att uttrycka ett arvshierarki-förhållande |
 
-I kmom05 lärde vi oss hur man bygger program med hjälp av klasser, arv, interfaces och komposition.
-Då låg fokus på att förstå hur objekt fungerar och hur de samarbetar.
-
-Nu tar vi nästa steg.
-I verkliga program räcker det inte att koden fungerar – den behöver också vara:
-- lätt att ändra
-- enkel att testa
-- flexibel över tid
-
-Därför introducerar vi i kmom06 begrepp som:
-- abstrakta klasser
-- aggregation (introducerades i artikeln [Mer om klassdiagram](/laromaterial/kmom03/relationer) i kmom03)
-- dependency injection
-
-Dessa begrepp hjälper oss att förbättra designen på det vi redan kan bygga.
-*I början skapade vi själva de objekt vi behövde.
-Nu lär vi oss att ta emot dem utifrån istället.*
-
-Detta gör att våra program blir mindre beroende av specifika implementationer och mer anpassningsbara.
-
-**Kort sammanfattning:**  
-- Kmom05, Steg 1: Hur bygger vi fungerande kod?
-- Kmom06, Steg 2: Hur gör vi koden bättre och mer flexibel?
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#artiklar"
+/>

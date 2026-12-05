@@ -1,11 +1,22 @@
 ---
 title: "C# - Kodtäckning"
 description: C# - Kodtäckning (Code coverage)
-sidebar:
-    order: 5
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
 ---
 
 import Figure from '@components/CustomFigure.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 
 Kodtäckning (Code coverage) är bra för att säkerställa att koden är väl testad och fungerar som förväntat. Det hjälper till att förbättra kodkvaliteten, underlätta underhåll och refaktorisering. Ett bra verktyg är **dotnet-reportgenerator**.
@@ -63,4 +74,10 @@ import codeCoverage from '@assets/img/kmom05/codeCoverage.png';
 Nu har vi tittat på hur vi kan kolla testtäckningen på våra klasser i C#.
 
 Titta på rapporten genom att öppna filen `index.html` som ligger under katalogen `coverageReport` i katalogen `MyBank2.Tests` i projektet med Filhanteraren (File Explorer/Finder) eller liknande.
-Koden för Testing/MyBank2 laddar vi ned det med `task download-code -- kmom05/Testing/MyBank2` och koden för Testing/MyBank2.Tests laddar vi ned det med `task download-code -- kmom05/Testing/MyBank2.Tests`. De båda projekten hamnar då i katalogen `kmom05/Testing/codeExamples/`. Vi öppnar den nedladdade rapporten genom att klicka på `kmom05/Testing/codeExamples/MyBank2.Tests/index.html` i filhanteraren.
+
+Koden för `MyBank2` laddar vi ned det med `task download-code -- kmom06/MyBank2`. Testprojektet kan laddas ner på samma sätt fast byt då ut `MyBank2` till `MyBank2.Tests`. De båda projekten hamnar då i katalogen `kmom06/codeExamples/`. Vi öppnar den nedladdade rapporten genom att klicka på `kmom06/Testing/codeExamples/MyBank2.Tests/index.html` i filhanteraren.
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#artiklar"
+/>

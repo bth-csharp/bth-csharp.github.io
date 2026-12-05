@@ -1,11 +1,23 @@
 ---
 title: "Filer - läs och skriv asynkront"
 description: Läs och skriv asynkront
-sidebar:
-    order: 5
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
 ---
 
 import Figure from '@components/CustomFigure.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
 
 Att läsa och skriva till filer asynkront i C# har flera viktiga fördelar, särskilt i applikationer där prestanda och användarupplevelse är viktiga.
 
@@ -99,4 +111,7 @@ Då har vi tittat på hur vi kan skriva till filer på ett asynkront sätt med `
 
 Detta är två exempel på hur vi kan läsa och skriva till fil. Det finns mer exempel här i referensmanualen [File Class](https://learn.microsoft.com/en-us/dotnet/api/system.io.file?view=net-9.0).
 
-Om du vill titta på koden i sin helhet och ladda ner den så kör du `task download-code -- kmom06/FileApp`
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#övningar"
+/>

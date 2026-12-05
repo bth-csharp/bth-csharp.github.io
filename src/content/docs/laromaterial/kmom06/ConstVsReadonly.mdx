@@ -1,67 +1,114 @@
 ---
 title: "Skillnad på const och readonly"
 description: Skillnad på const och readonly
-sidebar:
-    order: 2
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
 ---
 
 import Figure from '@components/CustomFigure.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
 import csharpLogo from '@assets/csharpLogo.jpeg';
 
-Både const och readonly används för att deklarera variabler som inte kan ändras efter att de har initialiserats. Här är skillnaderna mellan dem:
+Både **const** och **readonly** används när man vill lagra ett värde som inte ska kunna ändras efter att det har initialiserats. 
+
+- const kan endast användas med värden som är kända vid kompilering.
+- readonly kan tilldelas värden som inte är kända förrän programmet körs.
 
 ## const (konstant)
 
-- Definieras vid tilldelningstid och måste ha ett värde när det deklareras.
-- Är en kompileringstidskonstant, vilket innebär att värdet kan beräknas vid kompilering.
+- Måste tilldelas ett värde direkt vid deklarationen.
+- Är en kompileringstidskonstant, vilket innebär att värdet måste vara känt när programmet kompileras.
 - Är alltid implicit statiskt.
-- Använder syntaxen ClassName.ConstantName för att komma åt värdet.
+- Eftersom en konstant är implicit statisk kan den nås via `ClassName.ConstantName`, men den kan även användas direkt inom samma klass.
 - Om värdet ändras måste alla klienter kompileras om.
 - Exempel:
 
-```csharp
-// Constants
-public const int CM_IN_A_METER = 100;
-public const string COURSE_NAME = "csharp";
-```
+  ```csharp
+  // Constants
+  public const int CM_IN_A_METER = 100;
+  private const string COURSE_NAME = "csharp";
+  ```
 
 ## readonly (skrivskyddad)
 
-- Värdet kan tilldelas antingen vid deklarationen eller i konstruktorn
-- Kan definieras vid kompileringen eller runtime.
-- Är en runtime-konstant, vilket innebär att det kan tilldelas ett värde första gången men inte ändras efter det.
-- Behöver inte vara statiskt.
-- Använder en referens till en minnesplats.
+- Värdet kan tilldelas antingen vid deklarationen eller i konstruktorn, vilket gör att värdet kan bestämmas vid körning.
+- Är en runtime-konstant (skrivskyddat attribut), vilket innebär att det kan tilldelas ett värde första gången men inte ändras efter det.
+- Är normalt inte statiskt.
 - Om värdet ändras behöver bara den ursprungliga assemblyn omkompileras.
 - Exempel:
 
-```csharp
-public class Rectangle
-{
-    // Readonly fält för höjd
-    public readonly double Height;
+  ```csharp
+  public class Person
+  {
+      private readonly Guid _id;
 
-    // Konstant värde för bredden
-    public const double WIDTH = 1000;
+      public Person()
+      {
+          _id = Guid.NewGuid();
+      }
+  }
+  ```
 
-    public Rectangle(double height)
-    {
-        Height = height;
-    }
-
-    public double GetArea()
-    {
-        return Height * WIDTH;
-    }
-}
-```
+  Varje Person får sitt eget id, men id:t kan inte ändras efter att objektet skapats.
 
 
 ## Exempel med både const och readonly
 
 Vi har en klass **Rectangel** med en konstant bredd för att passa in på en viss webbsida. Höjden kan däremot bestämmas när ett objekt skapas genom en parameter till konstruktorn.
 
+```csharp
+public class Rectangle
+{
+    // Readonly attribut för höjd
+    private readonly double _height;
+
+    // Konstant värde för bredden
+    public const double WIDTH = 1000;
+
+    public Rectangle(double height)
+    {
+        this._height = height;
+    }
+
+    public double GetArea()
+    {
+        return this._height * WIDTH;
+    }
+}
+```
+
+## När ska man använda vad?
+
+Använd **const** används för värden som måste vara kända vid kompilering, exempelvis matematiska konstanter eller fasta strängar.
+
+Använd **readonly** för värden som får bestämmas när programmet körs men som sedan inte kan ändras.
+
+| const | readonly |
+|-----------|------------|
+| Måste få sitt värde vid deklarationen | Kan få sitt värde vid deklarationen eller i konstruktorn |
+| Värdet är känt vid kompilering | Värdet kan bestämmas när objektet skapas |
+| Är implicit static | Är normalt inte static |
+| Delas av alla objekt | Varje objekt kan ha sitt eget värde |
+| Kan aldrig ändras | Kan inte ändras efter initiering |
+
 
 ## Sammanfattning
 
-Om du är säker på att värdet aldrig kommer att ändras, använd const. Om du är osäker eller om värdet kan ändras, använd readonly.
+**const**  = känt vid kompilering  
+**readonly**  = känt när programmet körs
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#artiklar"
+/>

@@ -1,11 +1,23 @@
 ---
 title: "Automatiskt dokumentera C# kod"
 description: Dokumentation av C# kod
-sidebar:
-    order: 4
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
 ---
 
 import Figure from '@components/CustomFigure.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
 import csharpLogo from '@assets/csharpLogo.jpeg';
 
 
@@ -20,12 +32,12 @@ Vi behöver installera en extension i Visual Studio Code som heter `C# XML Docum
 
 ### Konfigurera ditt projekt
 
-Vi börjar med att kopiera vårt projekt "MyBank" och lägger det i rotkatalogen för kmom06.
+Vi börjar med att kopiera vårt projekt "MyBank2" och lägger det i rotkatalogen för kmom06.
 
 Vi behöver göra ett tillägg i projektfilen som ser ut så här:
 
 ```shell
-// i kmom06/MyBank/src/MyBank.csproj
+// i kmom06/MyBank2/MyBank2.csproj
 ...
   <PropertyGroup>
     ...
@@ -36,7 +48,7 @@ Vi behöver göra ett tillägg i projektfilen som ser ut så här:
  När vi satt `GenerateDocumentationFile` till **true** så kommer den att varna för alla publika attribut och egenskaper som vi missat att dokumentera. Det allra bästa är att lägga till dokumentation för dessa, men för att undvika varningar kan vi lägga till:
 
 ```bash
-// i kmom06/MyBank/src/MyBank.csproj
+// i kmom06/MyBank2/MyBank2.csproj
 ...
   <PropertyGroup>
     ...
@@ -53,7 +65,7 @@ Du får själv fylla i vad respektive metod, utför och vad den returnerar. Du f
 
 ### Exempel attribut
 
-Vi tittar på klassen **Bank** i MyBank och attributet `BankName`. Skriv `///`.
+Vi tittar på klassen **Bank** i `MyBank2` och attributet `BankName`. Skriv `///`.
 
 ```csharp
 // i kmom06/MyBank/src/Bank.cs
@@ -67,7 +79,7 @@ public class Bank
 Då blir den genererade kommentaren:
 
 ```csharp
-// i kmom06/MyBank/src/Bank.cs
+// i kmom06/MyBank2/src/Bank.cs
 ...
 public class Bank
 {
@@ -84,7 +96,7 @@ public class Bank
 När vi uppdaterat den, så ser den ut så här:
 
 ```csharp
-// i kmom06/MyBank/src/Bank.cs
+// i kmom06/MyBank2/src/Bank.cs
 ...
 public class Bank
 {
@@ -98,7 +110,7 @@ Vi väljer att inte ha med *value* då vi tycker att det blir samma som i summar
 
 ### Exempel metod
 
-Vi titta på klassen **Bank** i MyBank och metoden `GetNoOfAccounts()`. Skriv `///`.
+Vi titta på klassen **Bank** i `MyBank2` och metoden `GetNoOfAccounts()`. Skriv `///`.
 
 ```csharp
 // i kmom06/MyBank/src/Bank.cs
@@ -113,7 +125,7 @@ public class Bank
 Då blir den genererade kommentaren:
 
 ```csharp
-// i kmom06/MyBank/src/Bank.cs
+// i kmom06/MyBank2/src/Bank.cs
 ...
 public class Bank
 {
@@ -128,7 +140,7 @@ public class Bank
 När vi uppdaterat den, så ser den ut så här:
 
 ```csharp
-// i kmom06/MyBank/src/Bank.cs
+// i kmom06/MyBank2/src/Bank.cs
 ...
 public class Bank
 {
@@ -158,7 +170,7 @@ Den genererade kommentaren för en metod med parameter ser ut så här:
 Ifylld ser den ut så här:
 
 ```csharp
-// i kmom06/MyBank/src/Bank.cs
+// i kmom06/MyBank2/src/Bank.cs
 ...
 public class Bank
 {
@@ -174,7 +186,7 @@ Ibland blir det dubbla `<summary>` taggar när vi genererar en kommentar över k
 
 ### Andra exempel
 
-Om du vill titta på exempel på hur koden i **MyBank** kan dokumenteras, så laddar du ner den med `task download-code -- kmom06/MyBank`. 
+Om du vill titta på exempel på hur koden i **MyBank2** kan dokumenteras, så laddar du ner den med `task download-code -- kmom06/MyBank2`. 
 
 
 ### Automatgenerera XML-kommentarer för en klass
@@ -204,7 +216,7 @@ DocFX är ett verktyg från Microsoft som används för att generera statisk dok
 Nu ska vi initiera vår dokumentation och det gör vi så här (välj default så uppdaterar vi konfigurationsfilen sen):
 
 ```csharp
-// Stå i kmom06/MyBank
+// Stå i kmom06/MyBank2
 docfx init
 ```
 
@@ -212,13 +224,13 @@ docfx init
 <details>
 <summary>Input till docfx kommandot</summary>
 
-Om vi svarar med `.` på frågan ".NET projects location (src):" för då får vi projektet vi står i, vilket är "MyBank".
+Om vi svarar med `.` på frågan ".NET projects location (src):" för då får vi projektet vi står i, vilket är "MyBank2".
 
 ```bash
 This utility will walk you through creating a docfx project.
 It only covers the most common items, and tries to guess sensible defaults.
 
-Name (mysite): MyBank
+Name (mysite): MyBank2
 Generate .NET API documentation? [y/n] (y): y
 .NET projects location (src): .
 Markdown docs location (docs): docs
@@ -232,10 +244,10 @@ Och y på resten av frågorna
 ```
 </details>
 
-Det är viktigt att det stämmer med path till våra klasser, dubbelkolla att din docfx.json ser ut så här i början. Dubbelkolla att src innehåller, "../.". Projektfilen MyBank.csproj ska ligga i samma katalog som docfx.json filen gör.
+Det är viktigt att det stämmer med path till våra klasser, dubbelkolla att din docfx.json ser ut så här i början. Dubbelkolla att src innehåller, "../.". Projektfilen MyBank2.csproj ska ligga i samma katalog som docfx.json filen gör.
 
 ```csharp
-// I kmom06/MyBank/src/docfx.json
+// I kmom06/MyBank2/src/docfx.json
 {
   "metadata": [
     {
@@ -250,8 +262,8 @@ Det är viktigt att det stämmer med path till våra klasser, dubbelkolla att di
       "dest": "api"
     ...
     "globalMetadata": {
-      "_appName": "MyBank",
-      "_appTitle": "MyBank",
+      "_appName": "MyBank2",
+      "_appTitle": "MyBank2",
       "_enableSearch": true,
       "pdf": true
     }
@@ -259,26 +271,26 @@ Det är viktigt att det stämmer med path till våra klasser, dubbelkolla att di
 }
 ```
 
-Nu får du dokumentation genererad för alla projekt i din katalog. Vi får för "FileApp", "Badbank", "GoodBank" och resten av projekten i katalogen. Om vi bara vill ha för "MyBank" gör vi så här:
+Nu får du dokumentation genererad för alla projekt i din katalog. Vi får för "FileApp", "Badbank", "GoodBank" och resten av projekten i katalogen. Om vi bara vill ha för "MyBank2" gör vi så här:
 
 
 ```csharp
-// I kmom06/MyBank/src/docfx.json
+// I kmom06/MyBank2/src/docfx.json
 {
   "metadata": [
     {
       "src": [
         {
           "files": [
-            "MyBank.csproj"
+            "MyBank2.csproj"
           ]
         }
       ],
       "dest": "api"
     ...
     "globalMetadata": {
-      "_appName": "MyBank",
-      "_appTitle": "MyBank",
+      "_appName": "MyBank2",
+      "_appTitle": "MyBank2",
       "_enableSearch": true,
       "pdf": true
     }
@@ -286,7 +298,7 @@ Nu får du dokumentation genererad för alla projekt i din katalog. Vi får för
 }
 ```
 
-Vi har endast kvar raden `"files: ["MyBank.csproj"]` om vi bara vill ha dokumentation för projektet "MyBank".
+Vi har endast kvar raden `"files: ["MyBank2.csproj"]` om vi bara vill ha dokumentation för projektet "MyBank2".
 
 
 ### DocFX, starta dokumentationen
@@ -305,7 +317,7 @@ import mybankdocsfx from '@assets/img/kmom06/MyBankDocFx.png';
 
 <Figure
     src={mybankdocsfx}
-    caption="docfx startsida för MyBank"
+    caption="docfx startsida för MyBank2"
     width="600px"
 />
 
@@ -315,13 +327,18 @@ import mybankdocsfxapi from '@assets/img/kmom06/MyBankDocFxApi.png';
 
 <Figure
     src={mybankdocsfxapi}
-    caption="docfx API för MyBank"
+    caption="docfx API för MyBank2"
     width="600px"
 />
 
-**OBS** Om du får problem och inte ser något på dokumentsidan som har med dina klasser att göra, prova att stänga ner servern, ta bort katalogerna (MyBank/_api och MyBank/_site), kör om metadata kommandot `docfx metadata` och starta servern igen.
+**OBS** Om du får problem och inte ser något på dokumentsidan som har med dina klasser att göra, prova att stänga ner servern, ta bort katalogerna (MyBank2/_api och MyBank2/_site), kör om metadata kommandot `docfx metadata` och starta servern igen.
 
 
 ### Sammanfattning
 
 Vi har lärt oss att dokumentera vår kod med automatgenererade kommentarer samt generera dokumentation om koden.
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#övningar"
+/>

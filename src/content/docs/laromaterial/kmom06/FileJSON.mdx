@@ -1,10 +1,23 @@
 ---
 title: "Filer med JSON data"
 description: Filer med JSON data
-sidebar:
-    order: 7
-    hidden: true
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
 ---
+
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
 
 JSON (JavaScript Object Notation) är ett textbaserat format för att lagra och överföra data. I C# är det enkelt att arbeta med JSON tack vare inbyggt stöd för både serialisering och deserialisering i "System.Text.Json". Formatet gör det möjligt att smidigt dela data mellan olika system, språk och plattformar.
 
@@ -306,3 +319,8 @@ Då har vi tittat på hur vi kan skriva till filer på olika sätt, både vanlig
 Detta är två exempel på hur vi kan läsa och skriva till fil. Det finns fler exempel här i referensmanualen [File Class](https://learn.microsoft.com/en-us/dotnet/api/system.io.file?view=net-9.0). Här kan du läsa mer om [StreamWriter](https://learn.microsoft.com/en-us/dotnet/api/system.io.streamwriter?view=net-9.0) och [StreamReader](https://learn.microsoft.com/en-us/dotnet/api/system.io.streamreader?view=net-9.0).
 
 Om du vill titta på koden i sin helhet och ladda ner den så kör du `task download-code -- kmom06/FileApp`
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#artiklar"
+/>

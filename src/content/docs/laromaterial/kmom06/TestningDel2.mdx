@@ -1,14 +1,25 @@
 ---
 title: "C# - testning del 2"
 description: Fördjupning i enhetstestning i NUnit och träna på att skriva enhetstester
-sidebar:
-    order: 2
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
 ---
 
 import Figure from '@components/CustomFigure.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 
-Nu ska vi fördjupa oss i enhetstestning i NUnit och träna på att skriva enhetstester. I [C# - testning](/website/laromaterial/kmom02/testningdel1) gick vi igenom enhetstestning, hur vi skapade ett testprojekt med några enhetstester samt körde testerna. Läs igenom den artikeln som repetition.
+Nu ska vi fördjupa oss i enhetstestning i NUnit och träna på att skriva enhetstester. I [C# - testning](/laromaterial/kmom06/testningdel1) gick vi igenom enhetstestning, hur vi skapade ett testprojekt med några enhetstester samt körde testerna. Läs igenom den artikeln som repetition.
 
 Anledningen till att vi enhetstestar är att verifiera att vårt program gör det som kraven specificerar. klassen med dess attribut och metoder gör det den ska. Enhetstester säkerställer att varje del av koden fungerar som den ska. Dessutom har flera studier visat att ju tidigare vi hittar buggarna desto billigare blir utvecklingskostnaden. Enhetstesterna kan ses som en slags dokumentation på vad klassen gör.
 
@@ -23,15 +34,7 @@ import nunitLogo from '@assets/nunitLogo.png';
 
 Nackdelen är att utvecklingen tar lite längre tid och att det kräver kunskap om C#, kraven och NUnit för att skriva testfall.
 
-
-## NUnit
-
-[NUnit](https://nunit.org/) är ett open-source testramverk för enhetstestning och användbart för C# och andra .NET-språk. Med NUnit skapar vi ett testprojekt med testklasser. Vi har en eller flera testklasser för en klass. NUnit erbjuder ett testbibliotek med konstruktioner för att skapa tester och för att verifiera med assertmetoder.
-
-NUnit projektet är en del av .NET Foundation som ger vägledning och stöd för att säkerställa NUnits projektets framtid. Aktuell version är NUnit 3 som skapades av Charlie Poole, Rob Prouse, Simone Busoli och Neil Colvin samt flera andra har bidragit till förbättringar.
-
 I vårt fall så har vi valt NUnit för vår enhetstestning och våra tester ska vara automatiska. Vi testar ett program med 4 klasser; **Bank**, **BankAccount**, **InterestAccount** och **PayrollAccount**.
-
 
 ## Information om testfall
 
@@ -133,13 +136,11 @@ Men vill du köra testerna enklare i VS Code så kan du installera en extension 
 
 ### Skapa testprojekt
 
-Vi börjar med projektet vi ska testa. Först skapar vi en katalog som heter Testing i practice-katalogen med `mkdir Testing`. Därefter kopierar vi vår egen kod från **MyBank** med `cp -r MyBank Testing/MyBank2`.
+Vi börjar med att ladda ner ett konsoleprojekt `task download-code -- kmom06/MyBank2` och kopierar till `kmom06/practice`-katalogen.
 
-För att köra tester skapar vi ett testprojekt **MyBank.Tests** som ska testa vårt bankprojekt **MyBank2**. **MyBank** låter vi vara för det tillhör artikeln om arv. När vi börjar denna artikel så har **MyBank2** samma innehåll som **MyBank** men olika namespaces.
+Vi fortsätter med att skapa ett testprojekt i `kmom06/practice`-katalogen. Det skapas en testklass när vi skapar vårt testprojekt och den byter vi namn på till `BankAccountTests.cs`. Vi lägger också till en referens till vårt bankprojekt så att testklasserna hittar koden som ska testas i **MyBank2**.
 
-Det skapas en testklass när vi skapar vårt testprojekt och den byter vi namn på till BankAccountTests.cs. Vi lägger också till en referens till vårt bankprojekt så att testklasserna hittar koden som ska testas i **MyBank2**.
-
-```shell title="Skapa ett testprojekt MyBank2.Tests i katalogen kmom05/practice/Testing"
+```shell title="Skapa ett testprojekt MyBank2.Tests i katalogen kmom06/practice"
 dotnet new nunit -o MyBank2.Tests
 cd MyBank2.Tests
 mv UnitTest1.cs BankAccountTests.cs
@@ -149,12 +150,12 @@ dotnet add reference ../MyBank2/MyBank2.csproj
 <details>
 <summary>
 
-#### Katalogstrukturen i Testing ser ut så här:
+**Katalogstrukturen i `kmom06/practice`-katalogen ser ut så här:**
 
 </summary>
 
 ```csharp
-// stå i kmom05/Testing/MyBank2.Tests
+// stå i kmom06/practice/MyBank2.Tests
 tree .. -L 2 // för att titta på MyBank2 och MyBank2.Tests
 .
 ├── MyBank2
@@ -172,7 +173,7 @@ tree .. -L 2 // för att titta på MyBank2 och MyBank2.Tests
 
 </details>
 
-Dubbelkolla att referensen till MyBank2 finns i projektfilen `MyBank2.Tests.csproj` till MyBank2.Tests. Dessutom kan filen `MyBank2.Tests.sln` också finnas och den används i Visual Studio men inte i VS Code, som vi använder. Du kan ta bort `MyBank2.Tests.sln`.
+Dubbelkolla att referensen till MyBank2 finns i projektfilen `MyBank2.Tests.csproj` till MyBank2.Tests.
 
 
 ### Kör alla testfallen
@@ -195,17 +196,17 @@ dotnet test --filter Priority=2 // kör tester som kommenteras med [Priority(2)]
 
 ### Testfall, TestCreateBankAccount
 
-Vi läser i testplanen [Testplan - Bankexemplet](/website/laromaterial/kmom05/testplanbank) för klassen **BankAccount** och skapar det första testfallet som ska verifiera att en instans av klassen **BankAccount** skapas och att antalet konto i banken är noll.
+Vi skapar det första testfallet som ska verifiera att en instans av klassen **BankAccount** skapas och att antalet konto i banken är noll.
 
 <details>
 <summary>
 
-#### Koden för testklassen BankAccountTests med testfallet TestCreateBankAccount.
+**Koden för testklassen BankAccountTests med testfallet TestCreateBankAccount**
 
 </summary>
 
 ```csharp
-// i kmom05/MyBank2.Tests/BankAccountTests.cs
+// i kmom06/practice/MyBank2.Tests/BankAccountTests.cs
 using MyBank2.src;
 
 [TestFixture]
@@ -229,17 +230,17 @@ Testkör och se att testfallet gick bra. Testkör de olika kommandona ovan för 
 
 ### Testfall, TestCreateBankAccountNegative
 
-Nu går vi vidare till nästa testfall enligt testplanen och det är `TestCreateBankAccountNegative`.
+Nu skapar vi nästa testfall som skapar ett bankkonto med ägare och negativt saldo. Vi ska testa att en instans inte skapas och att ett exception fångas. Exception heter CreateBankAccountException och lämnar meddelandet "Bank account must be created with balance >= 0." Meddelandet har vi fått från kraven.
 
 <details>
 <summary>
 
-#### Koden för testfallet TestCreateBankAccountNegative.
+**Koden för testfallet TestCreateBankAccountNegative**
 
 </summary>
 
 ```csharp
-// i kmom05/Testing/MyBank2.Tests/BankAccountTests.cs
+// i kmom06/practice/MyBank2.Tests/BankAccountTests.cs
 using MyBank2.src;
 
 [TestFixture]
@@ -261,7 +262,7 @@ public class BankAccountTests
 Vi testkör och upptäcker att vi får problem. Testerna kompilerar inte eftersom vi inte har ett Exception som heter "CreateBankAccountException". Då lägger vi till ett sådant exception med rätt meddelande.
 
 ```csharp
-// i kmom05/Testing/MyBank2/src/CreateBankAccountException.cs
+// i kmom06/practice/MyBank2/src/CreateBankAccountException.cs
 namespace MyBank2.src;
 
 public class CreateBankAccountException : Exception
@@ -281,12 +282,12 @@ Då behöver vi uppdaterar konstruktorn i klassen **BankAccount** så att den ka
 <details>
 <summary>
 
-#### Koden för konstruktorn till klassen BankAccount.
+**Koden för konstruktorn till klassen BankAccount**
 
 </summary>
 
 ```csharp
-// i kmom05/Testing/MyBank2/src/BankAccount.cs
+// i kmom06/practice/MyBank2/src/BankAccount.cs
 namespace MyBank2.src;
 
 public class BankAccount
@@ -316,19 +317,19 @@ Kompilera om projektet **MyBank2** och kör testprojektet på nytt. Nu går test
 
 ### Testfall, TestCreateBank
 
-Vi läser i testplanen [Gör en testplan för Bankexemplet](/website/laromaterial/kmom05/testplanbank) för klassen **Bank** och skapar det första testfallet som ska verifiera att en instans av klassen **Bank** skapas och att antalet konto i banken är noll.
+Vi skapar ett testfall för klassen **Bank** som ska verifiera att en instans av klassen **Bank** skapas och att antalet konto i banken är noll.
 
 Vi har ingen klass **Bank** i projektektet **MyBank2** men vi skapar den så här.
 
 <details>
 <summary>
 
-#### Koden för bank klassen:
+**Koden för bank klassen**
 
 </summary>
 
 ```csharp
-// i kmom05/Testing/MyBank2/src/Bank.cs
+// i kmom06/practice/MyBank2/src/Bank.cs
 namespace MyBank2.src;
 
 public class Bank
@@ -362,17 +363,17 @@ public class Bank
 
 </details>
 
-Här visas hela testklassen **BankTests** med testfallet **TestCreateBank**. I Setupmetoden skapas en instans av klassen **Bank** med namnet från konstanten BANK_NAME. I testfallet `TestCreateBank` verifierar vi att bankens namn blev det vi satte samt att antalet konto i en tom bank är 0.
+Här visas hela testklassen **BankTests** med testfallet **TestCreateBank**. I Setup-metoden skapas en instans av klassen **Bank** med namnet från konstanten BANK_NAME. I testfallet `TestCreateBank` verifierar vi att bankens namn blev det vi satte samt att antalet konto i en tom bank är 0.
 
 <details>
 <summary>
 
-#### Koden för testklassen BankTest med testfallet TestCreateBank:
+**Koden för testklassen BankTest med testfallet TestCreateBank**
 
 </summary>
 
 ```csharp
-// i kmom05/Testing/MyBank2.Tests/BankTests.cs
+// i kmom06/practice/MyBank2.Tests/BankTests.cs
 using MyBanks2.src;
 
 [TestFixture]
@@ -404,17 +405,17 @@ Vi testkör och nu går de tre testfallen igenom. Bra!
 
 ### Testfall, TestCreateBankDescription
 
-Vi läser vidare i testplanen och ser att nästa testfall är `TestCreateBankDescription`. Det är bra att testa beskrivningen i ett eget testfall eftersom den kan komma att ändras.
+Nästa testfall är `TestCreateBankDescription`. Det är bra att testa beskrivningen i ett eget testfall eftersom den kan komma att ändras.
 
 <details>
 <summary>
 
-#### Koden för testfallet TestCreateBankDescription:
+**Koden för testfallet TestCreateBankDescription**
 
 </summary>
 
 ```csharp
-// i kmom05/Testing/MyBank2.Tests/BankTests.cs
+// i kmom06/practice/MyBank2.Tests/BankTests.cs
 using MyBanks2.src;
 
 [TestFixture]
@@ -471,17 +472,17 @@ Vi kan skapa en mock av ett objekt med hjälp av mock-biblioteket. Till exempel,
 
 Vi antar att "skapa konto" med klassen **BankAccount** har yttre beroenden och därför behöver vi mocka "skapa konto".
 
-Vi gör ett exempel och skapar testfallet `TestAddAccounts`. Testfallen finns beskrivna i artikeln [Gör en testplan för Bankexemplet](/website/laromaterial/kmom05/testplanbank). Vi lägger till att vi använder Moq genom `using Moq;`.
+Vi skapar testfallet `TestAddAccounts` som skapar en bank. Vi lägger till 2 konton, som mockas. Vi lägger till att vi använder Moq genom `using Moq;`.
 
 <details>
 <summary>
 
-#### Koden för testfallet TestAddAccounts:
+**Koden för testfallet TestAddAccounts**
 
 </summary>
 
 ```csharp
-// i kmom05/Testing/MyBank2.Tests/BankTests.cs
+// i kmom06/practice/MyBank2.Tests/BankTests.cs
 using Moq;
 using MyBank.src;
 
@@ -515,12 +516,12 @@ Inom `<>` efter new Mock så visar vi typen på mockobjektet, vilket i exemplet 
 <details>
 <summary>
 
-#### Koden för testfallet TestNoOfAccounts:
+**Koden för testfallet TestNoOfAccounts**
 
 </summary>
 
 ```csharp
-// i kmom05/Testing/MyBank2.Tests/BankTests.cs
+// i kmom06/practice/MyBank2.Tests/BankTests.cs
 ...
 
     [Test]
@@ -556,6 +557,9 @@ Nu har vi tittat på mer enhetstestning C#:
 - vi har provat på att använda .NET Core Test Explorer för att kunna köra testfall i VS code.
 - mocka klasser i testfall
 
-Koden för Testing/MyBank2 laddar du ned det med `task download-code -- kmom05/Testing/MyBank2` och koden för Testing/MyBank2.Tests laddar du ned det med `task download-code -- kmom05/Testing/MyBank2.Tests`. De båda projekten hamnar då i katalogen `kmom05/Testing/codeExamples/`.
-
 Vill du läsa mer om enhetstester på Microsofts sätt, kolla [här](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices).
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#övningar"
+/>

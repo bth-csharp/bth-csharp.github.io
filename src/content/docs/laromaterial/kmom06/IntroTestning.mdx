@@ -1,0 +1,205 @@
+---
+title: "Introduktion till enhetstestning"
+description: Introduktion till enhetstestning
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
+---
+
+import Figure from '@components/CustomFigure.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+import nunitLogo from '@assets/nunitLogo.png';
+
+Vi ska börja titta på testning i C#.
+
+<Figure
+    src={nunitLogo}
+    height="150px"
+    width="150px"
+    float="right"
+/>
+
+Testning är processen att verifiera att ett program fungerar enligt de krav och förväntningar som ställts på det. Genom testning kontrollerar vi att programmet ger rätt resultat för olika indata och situationer.
+
+Testning används också för att hitta fel eller brister i programmet. Det kan till exempel handla om logiska fel som ger felaktiga resultat eller om programmet kraschar när användaren matar in oväntade värden.
+
+## Varför testning?
+
+Testningen fungerar som ett kvalitetsbevis att koden gör det den ska. Vi kan ha manuella tester, som vi ofta kör enligt en testplan, och dessutom automatiska tester. Automatiska tester är testkod som testar programmet och kan köras om och om igen.
+
+## Olika typer av testning
+
+Det finns olika typer av testning. Här är några exempel:
+
+- Enhetstest, varje enhet testas för sig. En enhet kan vara en modul, en funktion eller en klass. Inom objektorienterad programmering är det vanligare att testa metoder i klasser än fristående funktioner.
+- Integrationstest, testar om olika enheterna fungerar tillsammans.
+- Systemtest, testar hela systemet/programmet/appen.
+- Acceptanstest, tester som körs för en kund för att kunden ska acceptera systemet/programmet/appen.
+
+## Varför enhetstester?
+
+Enhetstester hjälper oss att säkerställa att varje klass och metod fungerar korrekt. När program växer och består av många samverkande objekt blir det svårt att manuellt testa all funktionalitet efter varje ändring. Automatiserade enhetstester ger då snabb återkoppling och minskar risken att nya fel introduceras när koden vidareutvecklas eller refaktoreras.
+
+## Enhetstester
+
+Ett enhetstest fokuserar på en liten och avgränsad del av programmet, exempelvis en metod, en klass eller en mindre komponent. Testet ska vara oberoende av andra tester.
+
+Ett bra enhetstest ska ge samma resultat varje gång det körs med samma förutsättningar. Testet ska inte vara beroende av användarinmatning, filer, databaser, nätverksanslutningar eller andra externa resurser.
+
+### Arbetssätt
+
+Ett vanligt arbetssätt är att dela upp testet i tre steg:
+
+1. **Arrange** – skapa testobjekt och förbered testdata.
+1. **Act** – anropa metoden som ska testas.
+1. **Assert** – verifiera att resultatet blev det förväntade genom att använda en eller flera assert-metoder.
+
+*Testfall bör vara små, tydliga och fokusera på en specifik funktionalitet.*
+
+## Vad testar vi i OOP?
+
+I objektorienterad programmering testas ofta enskilda metoder i klasser. Ett enhetstest verifierar att en metod returnerar rätt värde, uppdaterar objektets tillstånd på rätt sätt eller kastar ett förväntat undantag.
+
+Exempel på sådant som kan testas:
+
+- Konstruktorer
+- Egenskaper (attribut)
+- Vanliga metoder
+- Arv och polymorfism
+- Valideringslogik
+- Undantag (exceptions)
+
+Det som testas är klassens beteende, inte hur koden är implementerad internt. Om implementationen ändras men beteendet fortfarande är korrekt ska testerna fortsätta att fungera.
+
+När vi skriver enhetstester bör vi testa både giltiga och ogiltiga scenarier. Ett program ska fungera när användaren gör rätt, men det ska också hantera felaktig användning på ett kontrollerat sätt.
+
+### Testbar kod
+
+Kod blir enklare att testa om klasser har ett tydligt ansvar och metoder gör en sak i taget. Stora metoder som hanterar både beräkningar, filhantering och användarinmatning är ofta svåra att enhetstesta.
+
+Genom att dela upp programmet i mindre klasser och metoder blir det enklare att skapa effektiva enhetstester.
+
+*En klass - ett ansvar*
+
+## Testverktyg
+
+Det finns olika verktyg för enhetstester i C#. De mest populära är xUnit, NUnit och MSTest. xUnit och NUnit är open source, gratis och används för enhetstestning i C# och andra .NET-språk. MSTest är integrerad i Visual Studio, vilket vi inte kommer använda men det finns en gratis open source version som heter MSTest V2.
+
+Vi kommer att använda NUnit som testar varje enhet oberoende.
+
+## NUnit
+
+[NUnit](https://nunit.org/) är ett open-source testramverk för enhetstestning och användbart för C# och andra .NET-språk. Med NUnit skapar vi ett testprojekt med testklasser. Vi har en eller flera testklasser för en klass. NUnit erbjuder ett testbibliotek med konstruktioner för att skapa tester och för att verifiera med assertmetoder.
+
+NUnit är ett av de mest använda open source-ramverken för enhetstestning i .NET. Projektet utvecklas fortfarande aktivt och stöds av .NET Foundation.
+
+Läs mer om [NUnit](https://docs.nunit.org/articles/nunit/intro.html).
+
+
+### Attribut
+
+Olika attribut identifierar testklasser och testmetoder. Här är några exempel:
+
+- **TestFixture**, identifierar att klassen är en testklass
+- **Test**, identifierar att det är en testmetod
+- **TestCase**, identifierar att det är en testmetod med inparametrar
+- **Setup**, identifierar en metod som körs före varje testfall
+- **Teardown**, identifierar en metod som körs efter varje testfall
+- **OneTimeSetup**, identifierar en metod som körs en gång först i testklassen
+- **OneTimeTearDown**, identifierar en metod som körs en gång sist i testklassen
+
+Här är [beskrivningar av alla attribut](https://docs.nunit.org/articles/nunit/writing-tests/attributes.html).
+
+
+### Assertions
+
+Vi kommer att använda den nyare modellen, "Constraint model" då den har tydligare felmeddelanden och fortfarande är under utveckling. I NUnit använder vi "constraints" för att verifiera ett utfall (assertion). Några exempel på användbara "constraints":
+
+- **Equal**, jämför om värden är lika. Exemplen nedan visar fler "constraints" **Not** och **IgnoreCase**.
+
+```csharp
+Assert.That(2 + 2, Is.EqualTo(4.0));
+Assert.That(2 + 2, Is.Not.EqualTo(5));
+Assert.That("Hello!", Is.Not.EqualTo("HELLO!"));  // Not constraint
+Assert.That("Hello!", Is.EqualTo("HELLO!").IgnoreCase); // IgnoreCase constrain
+```
+
+- **True**, verifierar om något är sant och det finns även **False** som verifierar om något är falskt.
+
+```csharp
+flag = true;
+Assert.That(flag, Is.True); // testfallet går rätt
+Assert.That(flag, Is.False); // testfallet går fel
+```
+
+- **SubString**, verifierar om utfallet innehåller en substring.
+
+```csharp
+string phrase = "Make your tests fail before passing!";
+
+Assert.That(phrase, Does.Contain("tests fail"));
+Assert.That(phrase, Does.Not.Contain("tests pass"));
+Assert.That(phrase, Does.StartWith("Make")); // StartWith constraint
+Assert.That(phrase, Does.EndWith("!"));
+```
+
+- **Or**, verifierar om antingen det ena eller det andra utfallet är korrekt och i så fall blir testet korrekt.
+
+```csharp
+Assert.That(3, Is.LessThan(10).Or.GreaterThan(5));
+```
+
+- **Count**, verifierar att listan har ett visst antal element.
+
+```csharp
+Assert.That(list, Has.Count.EqualTo(3)); // om listan innehåller exakt 3 element
+Assert.That(list, Does.Contain(5)); // om listan innehåller värdet 5
+```
+
+Här finns också GreaterThan, LessThan, False och liknande constraints. Läs mer om olika [Constraints](https://docs.nunit.org/articles/nunit/writing-tests/constraints/Constraints.html).
+
+
+### Indata till testfall
+
+NUnit erbjuder också TestCaseAttribute för att tillhandahålla inline-data till testmetoder. Här är ett exempel på hur man använder det:
+
+```csharp
+[TestCase(12, 3, 4)]
+[TestCase(12, 2, 6)]
+[TestCase(12, 4, 3)]
+public void DivideTest(int n, int d, int q)
+{
+    Assert.That(n / d, Is.EqualTo(q));
+}
+```
+
+Första gången testfallet körs så divideras 12 med 3 och svaret ska bli 4. Andra gången testfallet körs så divideras 12 med 2 och svaret ska då bli 6.
+
+### Skapa ett testprojekt
+
+Vi skapar ett testprojekt med kommandot: `dotnet new nunit -n MyApp.Tests`.
+
+### Kör testfall
+
+Vi kör testfallen i terminalen genom att flytta oss till testprojektet och köra kommandot `dotnet test`.
+
+## Sammanfattning
+
+Testning används för att verifiera att ett program fungerar enligt kraven och för att upptäcka fel och brister i koden. Det finns flera typer av testning, där enhetstestning fokuserar på att testa enskilda delar av programmet, exempelvis metoder och klasser.
+
+Enhetstester är automatiserade tester som ger snabb återkoppling och hjälper utvecklare att upptäcka fel tidigt. Inom objektorienterad programmering används de för att verifiera att klassers beteende är korrekt. Tester skrivs ofta enligt AAA-modellen: Arrange, Act och Assert.
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#artiklar"
+/>

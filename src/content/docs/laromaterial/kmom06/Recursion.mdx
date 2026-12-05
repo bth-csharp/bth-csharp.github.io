@@ -1,12 +1,23 @@
 ---
 title: "Introduktion till rekursion"
 description: Introduktion till rekursion
-sidebar:
-    order: 6
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
 ---
 
 import Figure from '@components/CustomFigure.astro';
 import { YouTube } from 'astro-embed';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 
 Rekursion är en teknik inom programmering där en metod anropar sig själv för att lösa ett problem. Rekursion används ofta för att lösa problem som kan delas upp i mindre, liknande delproblem. I C# kan rekursion användas för att implementera algoritmer som naturligt passar för denna teknik, såsom beräkning av fakultet, Fibonacci-sekvensen, och traversering av trädstrukturer.
@@ -68,8 +79,7 @@ import towerOfHanoi from '@assets/img/kmom06/towerOfHanoi.png';
 <Figure
     src={towerOfHanoi}
     caption="Hanois torn med 3 skivor."
-    width="350px"
-    float="right"
+    width="250px"
 />
 
 Hanois torn är ett klassiskt problem inom rekursion där du har tre pinnar och ett antal skivor av olika storlekar. Målet är att flytta alla skivor från en startpinne till en målpinne, med hjälp av en hjälppinne, och följa dessa regler:
@@ -130,3 +140,8 @@ Flytta skiva 1 från A till C
 
 Den rekursiva metoden anropar sig själv med en modifierad parameter tills den kommer till ett basfall, som stoppar rekursionen.
 Rekursiva lösningar är svårare att debugga och kräver mer minne och prestanda än iterativa lösningar. Den stora fördelen med rekursiva lösningar är mindre kod och intuitivare lösning särskilt för problem som kan delas upp i mindre delproblem.
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#artiklar"
+/>
