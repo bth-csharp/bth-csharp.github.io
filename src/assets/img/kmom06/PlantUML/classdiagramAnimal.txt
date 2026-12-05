@@ -1,0 +1,38 @@
+@startuml
+
+abstract class Animal {
+    - _name: string 
+
+    # Animal(string: namn)
+    + abstract MakeSound(): void
+}
+
+class Cat {
+    - {static} _catCounter: int
+    
+    + Cat(string: name)
+    + {static} GetCatCounter(): int
+    + MakeSound(): void
+}
+
+class Dog {
+    - _breed: bool
+    
+    + Dog(string: name, bool: breed)
+    + {static} GetCatCounter: int
+    + MakeSound(): void
+}
+
+Animal <|-- Cat
+Animal <|-- Dog
+
+class AnimalHandler {
+    -  _animals: List<Animal>
+
+    + AddAnimal(Animal: animal): void
+    + ShowAnimals(): void
+}
+
+AnimalHandler o-- Animal
+
+@enduml
