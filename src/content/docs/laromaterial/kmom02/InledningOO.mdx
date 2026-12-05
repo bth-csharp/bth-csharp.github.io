@@ -58,6 +58,7 @@ En av de stora fördelarna med objektorienterad programmering är att den möjli
 
 På så sätt kan vi skapa komplexa system som är lättare att förstå och underhålla, eftersom de efterliknar den verkliga världen och hur vi interagerar med objekt och deras relationer i den.
 
+
 ## Åtkomstnivåer
 
 Det finns tre åtkomstnivåer:
@@ -140,6 +141,39 @@ I vårt huvudprogram så representerar vi en kortlek, `deckOfCards`, med en arra
 
 Vi kan i en klass ha samma namn på flera metoder så länge metoderna har olika parameterlistor. Detta kallas **överlagring (overloading)**. Parameterlistorna kan skilja sig åt avseende antal parametrar, ordning på parametrarna eller datatypen på parametrarna. Vi kan t.ex ha en metod `Print()` som skriver en bestämd text, en metod `Print(string what)` som skriver ut innehållet i `what`, en metod `Print(int nr)` som skriver en bestämd text det antal gånger som `nr` innehåller och dessutom en metod `Print(int nr, string what)` som `nr` gånger skriver ut innehållet i `what`. Beroende på argumenten vid anrop identifieras den version av Print-metoden som har en parameterlista som matchar argumenten.
 
+## Konstruktor
+
+En konstruktor är en specialmetod som har till uppgift att skapa objekt av en klass. En klass kan ha flera konstruktorer (ett exempel på överlagring).
+
+En konstruktor:
+
+- har samma namn som klassen och har ingen returtyp
+- anropas när ett objekt av klassen skapas (new)
+- en konstruktor kan ha inga, en eller flera inparametrar beroende på hur många och vilka instansattribut vi vill ge initialt värde till i samband med att objektet skapas
+- C# skapar en defaultkonstruktor (no-parameter-constructor) till oss om vi inte skapar någon själv men den blir utan initialvärden (inparametrar). Vi bör skapa alla konstruktorer själv så att du kan sätta lämpliga initialvärden på alla instansattribut.
+
+:::note
+Deklarera attributen i klassen och initiera dem i konstruktorn. På så sätt blir det tydligt att konstruktorn ansvarar för objektets starttillstånd. Konstanter deklareras och initieras däremot alltid direkt vid deklarationen.
+:::
+
+Exempel:
+
+```csharp
+public class Person
+{
+    private const int MAX_AGE = 120;
+
+    private string _name;
+    private int _age;
+
+    public Person(string name, int age)
+    {
+        this._name = name;
+        this._age = age;
+    }
+}
+```
+
 ## Sammanfattning
 
 * Objekt skapas utifrån en ritning, en klass. Jämför med att en maträtt skapas ifrån ett recept.
@@ -147,6 +181,7 @@ Vi kan i en klass ha samma namn på flera metoder så länge metoderna har olika
 * I C# använder vi "Pascal case" för klassnamn och metoder samt "Camel case" för variabler.
 * För medlemsvariabler i klasser använder vi "Pascal case" för publika och "Camel case" med understreck först för privata.
 * En klass ha samma namn på flera metoder så länge metoderna har olika parameterlistor.
+- En konstruktor används för att ge ett nyskapat objekt ett giltigt starttillstånd.
 
 <LinkCard 
   title="Tillbaka till - Kmom02"
