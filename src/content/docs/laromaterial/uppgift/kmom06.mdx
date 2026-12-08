@@ -1,5 +1,5 @@
 ---
-title: "Kmom06: Planeringsverktyg MyPlanner2"
+title: "Kmom06: MiniStream2 – abstrakta klasser"
 description: Sjätte uppgiften
 head:
   - tag: style
@@ -19,12 +19,134 @@ import Figure from '@components/CustomFigure.astro';
 import { YouTube } from 'astro-embed';
 import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
+import classdiagramMedia from '@assets/img/kmom06/classdiagramMedia.png';
+import MiniStream from '@assets/img/kmom05/MiniStream.png';
 
-import todoList from '@assets/img/kmom05/todoList.png';
+<Figure
+    src={MiniStream}
+/>
 
+Det har varit kodanalys på `MiniStream` och den resulterar i att du ska använda abstrakta basklasser i `MiniStream2`. Efter att ha läst [Kodanalys](/laromaterial/kmom06/kodanalys) så har du säkert fler saker att förbättra, kanske variabelnamn, readonly etc.
 
 :::danger
-Materialet är inte klart.
-
-Uppgiften publiceras senare!
+Påbörja inte kmom06 `MiniStream2` förrän du är klar och har lämnat in kmom05 `MiniStream`.
 :::
+
+
+## Förkunskaper
+
+Du har jobbat igenom [Kmom06](/kmom/kmom06) eller har motsvarande kunskaper.
+
+
+## Introduktion
+
+:::danger
+Varje uppgift ska lösas med de C# konstruktioner som vi går igenom i respektive kmom.  
+
+Lösningar som använder paket, till exempel LINQ, som inte tas upp i uppgiften godkänns inte i denna kurs. Inte heller användandet av properties, lambdafunktioner, dynamiska typer, goto och extension metoder.
+:::
+
+I uppgiften ska du visa att du kan:
+
+- Abstrakta klasser och abstrakta metoder
+- Skillnaden mellan `virtual` och `abstract`
+- Abstrakta klasser som ärver från abstrakta klasser
+- Att basklassen kan använda en metod som subklasserna bestämmer innehållet i
+
+
+### Förutsättningar
+
+- Alla attribut är privata (med undantag för konstanten MEDIA_TYPE i subklasserna).
+- Använd `this` och `base`.
+- Använd [namngivningsreglerna](/laromaterial/kmom02/inledningoo/#namngivning)
+- Minst en egendefinierad konstruktor i varje klass
+- Konstruktorerna ska sätta objektets tillstånd dvs initiera alla attribut.
+- Varje klass och varje interface ska finnas i en egen fil.
+- Använd hjälpmetoder för att få ner antalet kodrader. En vanlig rekommendation är max 15-20 rader per metod.
+- Varje uppgift ska lösas med de C# konstruktioner som vi går igenom i respektive kmom och tidigare kmom.
+- Kommentera endast metoder (undantag get- och setmetoder) med en kortfattad beskrivning om vad metoden gör. Lägg kommentaren ovanför metoden. **Inga andra kommentarer får förekomma i koden.**
+- All in- och utmatning ska ske i klassen **Menu**.
+
+### Media
+
+Det har varit en kodanalys och klassen **Media** ska göras om till en abstrakt klass.
+
+<Figure
+    src={classdiagramMedia}
+    width="300px"
+/>
+
+Play() ska visa upp minst titel och något som är specifikt för subklassen samt vilken slags media det är. Det ska ingå något av orden `film/serie/podd` beroende på vilken slags media det är. Till exempel: `Spelar upp Teknikpodden, en podd med Anna Svensson.` eller `Spelar upp Teknikpodden, senaste avsnittet av med Anna Svensson (podd)`.
+
+## Krav
+
+:::note
+**Jätteviktigt** att du gör dessa krav i rätt ordning, först 1, sen 2...  
+Du arbetar i `kmom06`-katalogen.  
+Du testar varje klass i huvudprogrammet.  
+Du gör minst en commit efter varje krav för att visa din progression. Minimum bör vara 10 relevanta commits. För få commits resulterar i ett **U**.
+:::
+
+1. Skapa ett nytt konsolprojekt `MiniStream2`. Kopiera bara över klasserna **Media** och **Podcast** samt interfacet **IMedia** från `MiniStream`.
+
+1. Gör om klassen **Media** till en abstrakt klass enligt klassdiagrammet.  
+**OBS!** Kontrollera att varje metod i klassdiagrammet överensstämmer med din implementation.
+
+1. Tillför det som behövs i klassen **Podcast** och dessutom:  
+    - En getmetod för antalet episoder.
+    - En metod `void AddNumberOfEpisodes(int number)` för att öka antalet episoder (maxgräns på ökning med 8). Om podden har 10 episoder och ett anrop görs `AddNumberOfEpisodes(8)` så blir det 18 episoder. Om podden har 10 episoder och ett anrop görs `AddNumberOfEpisodes(18)` så är det oförändrat 10 episoder.
+    - metoderna testas i Program.cs
+
+1. Kopiera över klassen **Video** och gör även den abstrakt.
+
+1. Kopiera över subklasserna **Movie** och **Series**. Implementera det som behövs.
+
+1. Kopiera över resten av klasserna och se att programmet fungerar.
+
+1. Enhetstesta din kod. Ladda ner ett testprojektet för MiniStream2 med `task download-tests -- kmom06` och testkör. Det innehåller testklasser **Podcast** samt generella tester som testar kodstrukturen.
+
+    - tillför ett positivt och ett negativt testfall för `AddNumberOfEpisodes`
+
+1. Det finns också en tom testklass för **Movie** där du ska gör följande testfall:
+
+    - Ett testfall som skapar ett Movie-objekt och verifierar dess tillstånd.
+    - Ett valfritt testfall som verifierar ett beteende hos Movie-objektet. Har du varit snål med attribut och metoder på **Movie** behöver du uppdatera Movie-klassen.  
+    *Att testa att ett Movie-objekt är av typen Movie eller att det är inte är null räknas inte.*
+
+### Extra uppgift
+
+1. Uppdatera klassdiagrammet.
+
+1. Gör mer enhetstester.
+
+
+## Demo på MiniStream2
+
+Det är samma video som i kmom05 eftersom programmen ser likadana ut.
+
+## Inlämning
+
+:::note
+Har du kontrollerat kraven?
+
+Det är viktigt att du testar ditt program manuellt och säkerställer att det fungerar enligt kraven.
+
+Mer detaljerade tester kommer att köras i samband med rättning.
+:::
+
+- Ta bort debugutskrifter och onödiga kommentarer.
+- Rensa bort alla varningar.
+
+
+## Tips från coachen
+
+Felsöka med hjälp av utskrifter av `Console.WriteLine()`. Använd gärna debugger i VS Code.
+
+Glöm inte att använda 'dotnet format' för att formatera din kod.
+
+Lycka till och hojta till i csharp-kanalen på Discord om du behöver hjälp!
+
+<LinkCard 
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06/#uppgifter"
+/>

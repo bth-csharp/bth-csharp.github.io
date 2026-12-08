@@ -1,0 +1,25 @@
+@startuml
+
+interface IMedia {
+    + GetMediaInfo(): List<string>
+    + GetInformation(): string
+    + Play(): string
+    + ToFileFormat(): string
+}
+
+class Media {
+    - _title: string
+    - _year: int
+
+    + Media(title: string, year: int)
+    + GetMediaInfo(): List<string> <<virtual>>
+    + GetInformation(): string
+    # {static} PlayMedia(): string 
+    + Play(): string
+    + ToFileFormat(): string <<virtual>>
+    + {static} Prompts():  List<string>
+}
+
+IMedia <|.. Media
+
+@enduml
