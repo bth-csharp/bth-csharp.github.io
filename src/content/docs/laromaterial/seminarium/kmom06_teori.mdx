@@ -1,0 +1,48 @@
+---
+title: "Kmom06"
+description: "Abstrakta klasser och enhetstestning"
+head:
+  - tag: style
+    content: | # tar bort sidebaren och gör content bredare. För att jag vill ha ToC i index-sidan. Vilket inte går att få med template splash
+      nav.sidebar { display: none; }
+      .main-frame { margin-inline-start: 0 !important; padding-inline-start: 0 !important; }
+      :root { --sl-content-width: 73rem; }
+      @media (min-width: 72rem) {
+        .main-pane {
+          width: 100%;};}
+      @media (min-width: 50rem) {
+        nav {
+          inset-inline-start: 0px;};}
+---
+
+import { YouTube } from 'astro-embed';
+import Figure from '@components/CustomFigure.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Detta seminarium tar upp arv.
+
+## Förberedelser
+
+Läs [Om seminarier](../).
+
+## <Icon name="open-book" class="inline-icon" label="Interpret code" /> Teori (del 1)
+
+1. Vad innebär det att en klass är abstrakt?
+
+
+1. Kan man deklarera variabler av en klasstyp som är abstrakt? Om ja - vad kan man använda en sådan variabel till? Om nej -  varför?
+
+
+1. Kan man göra en klass abstrakt utan att den har abstrakta metoder? Om ja - hur och varför? Om nej - motivera!
+
+1. Kan man ha en abstrakt metod i en klass utan att hela klassen blir abstrakt? Om ja - hur och varför? Om nej - motivera?
+
+1. Vad är det för skillnader och likheter mellan abstrakta klasser och interface?
+
+1. Vid förra seminariet implementerade vi en arvshierarki med basklassen `Card` och subklasserna `PunchCard` och `TimeLimitCard`. Vi inser förhoppningsvis att det inte är "rimligt" att skapa Card-objekt men att klassen i sig fungerar som en generell bas för de specifika korttyperna. Vi vill därför göra `Card`-klassen abstrakt. Vi vill dessutom se till att minimerar kod-duplicering. Hur gör vi?
+
+<LinkCard
+  title="Tillbaka till - Kmom06"
+  href="/kmom/kmom06#seminarium"
+/>
