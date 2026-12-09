@@ -76,7 +76,8 @@ Det har varit en kodanalys och klassen **Media** ska göras om till en abstrakt 
     width="300px"
 />
 
-Play() ska visa upp minst titel och något som är specifikt för subklassen samt vilken slags media det är. Det ska ingå något av orden `film/serie/podd` beroende på vilken slags media det är. Till exempel: `Spelar upp Teknikpodden, en podd med Anna Svensson.` eller `Spelar upp Teknikpodden, senaste avsnittet av med Anna Svensson (podd)`.
+`Play()` ska visa upp minst titel och något som är specifikt för subklassen samt vilken slags media det är. Det ska ingå något av orden `film/serie/podd` beroende på vilken slags media det är. `PlayMedia()` är en abstrakt metod och det visas genom att metoden är i kursiv stil i klassdiagrammet.  
+Till exempel: `Spelar upp Teknikpodden, en podd med Anna Svensson.` eller `Spelar upp Teknikpodden, senaste avsnittet av med Anna Svensson (podd)`.
 
 ## Krav
 
@@ -97,7 +98,7 @@ Du gör minst en commit efter varje krav för att visa din progression. Minimum 
     - En metod `void AddNumberOfEpisodes(int number)` för att öka antalet episoder (maxgräns på ökning med 8). Om podden har 10 episoder och ett anrop görs `AddNumberOfEpisodes(8)` så blir det 18 episoder. Om podden har 10 episoder och ett anrop görs `AddNumberOfEpisodes(18)` så är det oförändrat 10 episoder.
     - metoderna testas i Program.cs
 
-1. Kopiera över klassen **Video** och gör även den abstrakt.
+1. Kopiera över klassen **Video** och gör även den abstrakt. Kopiera även över **IRateable**.
 
 1. Kopiera över subklasserna **Movie** och **Series**. Implementera det som behövs.
 
