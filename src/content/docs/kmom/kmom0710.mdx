@@ -1,5 +1,5 @@
 ---
-title: "Kmom07/10: Projektet"
+title: "Kmom07/10: Projektet Dbwebb B&B"
 description: Projektet
 head:
   - tag: style
@@ -16,6 +16,7 @@ head:
 ---
 
 import Figure from '@components/CustomFigure.astro';
+import { YouTube } from 'astro-embed';
 import Task from '@components/Task.astro';
 import TaskList from '@components/TaskList.astro';
 import RewardMessage from '@components/RewardMessage.astro';
@@ -23,9 +24,418 @@ import { LinkCard, CardGrid } from '@astrojs/starlight/components';
 
 import dbwebbBB from '@assets/img/kmom10/dbwebbBB.jpg';
 
+<Figure
+    src={dbwebbBB}
+    caption="Dbwebb B&B"
+/>
+
+Du ska utveckla ett objektorienterat system i C# för ett Bed & Breakfast (Dbwebb B&B). Systemet ska hantera olika övernattningsmöjligheter, som rum, stuga och tält, samt dessutom hantera gäster och bokningar. Syftet är att ge en praktisk tillämpning av objektorienterade principer som arv, polymorfism, relationer mellan klasser och metodöverlagring.
+
+
+:::caution
+
+Du ska arbeta individuellt och inga hjälpmedel utöver kursmaterialet är tillåtna.
+
+Spara alla filer under `kmom10`.
+:::
+
+## Förutsättning
 
 :::danger
-Materialet är inte klart.
+Du har förkunskaper som motsvarar innehållet i Kmom01-06.
 
-Uppgiften publiceras senare!
+Du har skapat en ny inlämningsbranch för kmom10, vilket var sista stegen i inlämningen av en PR. Se [Gör en PR - Sista stegen](/laromaterial/instruktion/gor-en-pr/#sista-stegen-pr).
 :::
+
+Projektet rättas först när att kmom03, kodintervjun och kmom06 är godkända.
+
+## Bedömning och betygsättning
+
+Det finns ett dokument som beskriver [grunderna för bedömning och betygsättning av projektet och kursen som helhet](/intro/bedomning-och-betygsattning/).
+
+
+## Innehåll
+
+Arbeta i `kmom10`-katalogen och namnge konsolprojektet `DbwbbBnB`.
+
+### Projektet ska innehålla
+
+- ett klassdiagram som konstruerats **innan** implementationen påbörjats
+- en arbetsbeskrivning som gjorts **innan** implementationen påbörjats
+- ett klassdiagram som motsvarar den slutliga implementationen
+- Implementationen ska innehålla:
+  - minst 6 egendefinierade relevanta klasser
+  - egendefinierat, logiskt och rimligt arv
+  - minst 2 olika relationer (komposition/aggregation/association)
+  - överlagring
+  - överskuggning
+  - filhantering (läsa från och/eller spara på fil endast vid uppstart/avslut av programmet)
+  - felhantering med undantag
+  - ett konsolprojekt
+
+
+### Krav
+
+- Flera commits som följer planen i din arbetsbeskrivning
+- All in- och utmatning ska ske i en meny-klass
+- Koden ska överensstämma med klassdiagrammet
+- Använd [namngivningsreglerna](/laromaterial/kmom02/inledningoo/#namngivning)
+- Använd [kodreglerna](#kodregler)
+- Använd någon komplex datatyp, som List, Array eller Dictionary
+- Använd hjälpmetoder för att få ner antalet kodrader. En vanlig rekommendation är max 20 rader per metod.
+- Programmet ska kunna köras utan exekveringsfel och inte innehålla varningar
+
+
+### Kodregler
+
+- Alla (instans)attribut i en klass ska vara privata
+- Minst en egendefinierad konstruktor i varje klass
+- Konstruktorerna ska sätta objektets tillstånd dvs initiera alla attribut.
+- Varje klass och varje interface ska finnas i en egen fil.
+- Det är inte tillåtet att använda Properties.
+- Varje uppgift ska lösas med de C# konstruktioner som vi gått igenom i kursen. Det är till exempel  inte tillåtet att använda lambda-funktioner, paket som LINQ, record, dynamiska typer, goto och extension-metoder.
+- Kommentera endast metoder (undantag get- och setmetoder) med en kortfattad beskrivning om vad metoden gör. Lägg kommentaren ovanför metoden. **Inga andra kommentarer får förekomma i koden.**
+- Använd de kodkonstruktioner som finns på kursens webbsida.
+
+
+### Menyalternativ
+
+Följande menyalternativ ska finnas samt en rubrik som innehåller Dbwebb B&B samt aktuellt datum:
+
+- 1 - Visa alla övernattningsmöjligheter
+- 2 - Lägg till en gäst (Visa gästlistan)
+- 3 - Ta bort en gäst
+- 4 - Visa lediga övernattningsmöjligheter
+- 5 - Boka en övernattningsmöjligheter
+- 6 - Avboka en övernattningsmöjligheter
+- q - Avsluta
+
+Menyn motsvarar en statisk klass som heter `Menu` och ska innehålla den publika metoden `Run()` som kör igång programmet.
+
+### Huvudprogrammet
+
+Huvudprogrammet, **Program.cs**, ska vara kort. Det skapar ett objekt och startar menyn.
+
+```csharp title="Pseudokod för huvudprogrammet"
+// IBedAndBreakfast bnb = <skapa objekt>
+// Starta menyn med Menu.Run(bnb)
+```
+
+Se [krav 2](#krav-2-övernattningsmöjligheter-och-gäster-menyalternativ-1-3) för mer information om `IBedAndBreakfast`.
+
+### Olika övernattningsmöjligheter
+
+Dbwebb B&B har olika sorters övernattningsmöjligheter, som rum, stugor och tält. För de som bor i stugor och tält kan frukost beställas i samband med bokningen för 150 kr per person.
+
+#### Rum
+
+import doubleRoom from '@assets/img/kmom10/doubleRoom.jpg';
+
+<Figure
+    src={doubleRoom}
+    caption="Dubbelrum"
+    width="350px"
+    float="right"
+/>
+För de gäster som vill ha det mer bekvämt finns det rum som ligger i huset att hyra där frukost ingår. Rummet är individuellt inredda och ser olika ut men alla är mysiga. Det finns rum för 1-3 personer. Här är husdjur inte tillåtna. Alla rum är utrustade med vattenkokare.
+
+- enkelrum för 800 kr natten eller dubbelrum för 1200 kr natten
+- extra säng är möjlig i vissa av dubbelrummen och medför en extra kostnad på 300 kr
+- eget bad/delat badrum, eget badrum medför en extra kostnad på 200 kr
+
+<br></br>
+
+#### Stugor
+
+import cottage from '@assets/img/kmom10/cottage.jpg';
+
+<Figure
+    src={cottage}
+    caption="Stuga"
+    width="350px"
+    float="right"
+/>
+
+För de gäster som vill bo lite mer avskilt men fortfarande bekvämt så är stuga ett alternativ. Här kan gästerna köra ända fram till stugan. Stugan kostar 800 kr natten. Stugorna är något enklare inredda och här är husdjur tillåtna. Max 4 personer per stuga. 
+
+- 2 våningssängar med eget badrum och pentry
+- parkeringsplats ingår i priset
+- städning ingår mot en extra kostnad på 400 kr
+
+<br></br>
+
+#### Tält
+
+import tent from '@assets/img/kmom10/tent.jpg';
+
+<Figure
+    src={tent}
+    caption="Tält"
+    width="350px"
+    float="right"
+/>
+
+För det gäster som vill ha ett budgetboende med mer naturupplevelse så finns det tält att hyra för 400 kr natten. Om du vill ha el till lampa och laddare så finns det. Vill gästerna ta med egen frukost finns kylbox att hyra. Husdjur är tillåtna. Max 2 gäster per tält.
+
+- 2 bekväma liggunderlag med sovsäckar
+- med eller utan el, el medför en extra kostnad på 20 kr (vanlig el med lampor) och för kylbox så tillkommer en extra kostnad på ytterligare 30 kr
+
+<br></br>
+
+## Krav
+Kravet består av två delar. Den första delen ska göras <u>innan</u> du börjar implementera. Tanken är att du ska tänka igenom hur lösningen ska byggas upp (klassdiagram) och hur du ska planera ditt arbete (arbetsbeskrivning).
+
+I den andra delen ska du relatera och reflektera över hur den slutliga uppbyggnaden blev (klassdiagram) och hur väl planering över arbetet fungerade. Detta görs i en rapport.
+
+### Krav 1: Klassdiagram och arbetsbeskrivning
+
+Börja med att ta fram ett övergripande klassdiagram i vilket det framgår vilka klasser som ingår i lösningen samt hur dessa relaterar till varandra. Relevanta/Uppenbara attribut och metoder ska finnas med.
+
+Du ska också göra en arbetsbeskrivning där du beskriver hur du planerar att genomföra projektet.
+
+#### Del 1 (inlämning Canvas)
+
+Du börjar med att göra ett **klassdiagram** som du lämnar in på Canvas (Uppgiften: Kmom07/10 - Projektet del 1). Klassdiagrammet ska innehålla de klasser du tänkt dig med attribut och metoder samt relationerna mellan klasserna. En fil med klassdiagrammet lämnas in på Canvas samt sparas i `kmom10`-katalogen. Antingen använder du ett verktyg eller så ritar på papper (som du scannar eller fotograferar). Filformatet ska vara `pdf` eller `png`.
+
+När klassdiagrammet är klart ska du göra en kort **arbetsbeskrivning** med 8-10 steg (1 - 2 meningar per steg) för hur du kommer att lägga upp ditt arbete. Vilken klass börjar du med? Hur testar du den efter hand?  Arbetsbeskrivningen ska redovisas i textrutan på Canvas.
+
+Vi rekommenderar att du redan nu gör en mall för din rapport för att kunna fylla i den löpande under projektets gång.
+
+
+#### Del 2 - (din PR)
+
+Under arbetets gång kommer du förmodligen behöva lägga till och göra mindre ändringar i klassdiagrammet. Din slutliga lösning får dock inte skilja sig markant från det du utgått ifrån.
+
+När du har implementerat klart så uppdaterar du klassdiagrammet och sparar det i `kmom10`-katalogen. I [rapporten](#rapport) förväntas du följa upp din arbetsbeskrivning. Börja därför direkt på rapporten och fyll i den under tiden du implementerar.
+
+För att uppfylla del 2 ska du alltså göra ett **uppdaterat klassdiagram** som motsvara din implementation och skriva en **rapport**.
+
+### Krav 2: Övernattningsmöjligheter och gäster (menyalternativ 1-3)
+
+Dbwebb B&B har ett bestämt antal (minst 10) övernattningsmöjligheter som beskrivs med ett namn, antal gäster och så vidare. Tänk på att ha unika namn på alla övernattningsmöjligheter. Informationen om de olika övernattningsmöjligheterna läser du in från fil när programmet startar. När programmet avslutas sparas aktuell information ner på filen igen.
+
+```bash title="exempel på hur en rad på filen kan se ut"
+<typ>,<namn>,<antal gäster>,<etc...>
+ROOM,Utsikten,1,och så vidare
+```
+
+Ovanstående innebär att det är en övernattningsmöjlighet av typen "ROOM" som heter "Utsikten" och har 1 gäst. Sen får du fylla på med information/egenskaper som du hittar i beskrivningen ovan.
+
+Här behöver du fundera över hur informationen om övernattningsmöjligheterna ska lagras på filen och anpassa inläsningen efter det. Tänk på filen som en beskrivning av hur just ditt Dbwebb B&B ser ut. Beskriv övernattningsmöjligheterna och vilka tillval de har? Detta bestämmer du tillsammans med informationen ovan.
+
+Polymorfism ska användas på ett logisk och rimligt sätt (via arv) för de olika övernattningsmöjligheterna. Tänk på att `IAccommodation` (se nedan) ska implementeras.
+
+Dbwebb B&B har även en gästlista med gäster. Du skapar gästlistan genom att läsa uppgifter om gästerna från fil. Från början ska det finns 3 stamkunder i gästlistan. När programmet stängs ner ska gästlistan sparas för att läsas in igen när programmet startas på nytt.
+
+**Menyalternativ 1** presenterar alla övernattningsmöjligheter med en beskrivning, grupperade efter typ av övernattningsmöjlighet.
+
+**Menyalternativ 2** möjliggör inmatning av uppgifter för en gäst. Skriv först ut alla gäster i gästlistan (för att se om gästen redan finns).  En gäst beskrivs med ett id-nummer (ett heltal), namn och om kunden är stamkund eller inte. Om du vill kan du även inkludera email och adress. Här kan du lägga till att om inget namn matas in, så kommer du tillbaka till menyn.
+
+**Menyalternativ 3** möjliggör borttagning av en gäst. Skriv ut alla gäster i gästlistan först för att se gästernas id-nummer. Använd id-numret för att ta bort gästen.
+
+<details>
+<summary>
+
+**Interface IBedAndBreakfast**
+
+</summary>
+
+```csharp
+public interface IBedAndBreakfast
+{
+    // Returns a list of strings with information about the accommodations
+    // for example: [ "ROOM", "Utsikten", "1", etc...]
+    // Type can be ROOM, TENT or COTTAGE.
+    public List<string> AccommodationDescription();
+
+    // A string describing each guest containing id, name and if
+    // the guest is regular or not.
+    public List<string> GuestList();
+
+    // Add guest
+    public void AddGuest(string name, bool isRegular, string email = "", string address = "");
+
+    // Remove guest
+    public void RemoveGuest(int id);
+}
+```
+
+</details>
+
+<details>
+<summary>
+
+**Interface IAccommodation**
+
+</summary>
+
+```csharp
+public interface IAccommodation
+{
+    // Returns the price for the accommodation
+    public double GetPricePerNight();
+
+    // Return a description about the accommodation including at least
+    // the type of the accommodation (ROOM, COTTAGE, TENT), the accommodation name
+    // followed by the details of the accommodation
+    // Example: "ROOM: Utsikten etc..."
+    public string GetDescription();
+}
+```
+
+</details>
+
+
+### Krav 3: Enkel bokning (menyalternativ 4-6)
+
+Gör en klass som representerar en bokning. En bokningen får endast innehålla antalet nätter, övernattningsmöjlighet och gäst som gjort bokningen. För datum se [krav 5](#krav-5-bokning-med-datum--betalning-optionellt). En gäst kan ha flera bokningar.
+
+Du ska kunna göra en bokning för en viss gäst från gästlistan. Den bokade övernattningsmöjligheten är då inte längre ledig. Tänk på att den som bokar ska kunna välja vilka tillval den vill ha.
+
+**Menyalternativ 4** skriver ut de övernattningsmöjligheter som är lediga.
+
+**Menyalternativ 5** gör en bokning. Mata in namnet på övernattningsmöjligheten och gästens id. Du kan förvänta dig att användaren matar in rätt information för övernattningsmöjligheterna och gästen för att skapa en bokning. Avsluta med att visa alla bokningar.  
+
+**Menyalternativ 6** avbokar en viss bokning genom att ange namnet på övernattningsmöjligheten, till exempel "Utsikten". Avsluta med att visa alla bokningar.  
+
+<details>
+<summary>
+
+**Utöka interfacet IBedAndBreakfast**
+ 
+</summary>
+
+```csharp
+public interface IBedAndBreakfast
+{
+  ...
+    // Returns a list of strings with information about the available accommodations
+    // for example: [ "ROOM", "Utsikten", "1", etc...]
+    // Type can be ROOM, TENT or COTTAGE.
+    public List<string> AvailableAccommodationDescription();
+
+    // Returns a list of prompts for the specific accommodation, accommodationName, used for booking
+    public List<string> AccommodationPrompts(string accommodationName);
+
+    // Book an accommodation for an accommodation with accommodationName with the specific accommodationData
+    // for a guest with guestId and for a number of nights. accommodationData is the answers on the prompts
+    // from method AccommodationPrompts.
+    // Returns a string with a summary of the booking with price information
+    // Returns "No information" if the booking went wrong
+    public void BookAccommodation(string accommodationName, List<string> accommodationData, int guestId, int numberOfNights = 1);
+
+    // Cancel a booking with a specific accommodationName
+    public bool CancelAccommodation(string accommodationName);
+
+    // Returns a string containing all bookings with a summary of each booking including price information
+    public string GetBookingInfo();
+}
+```
+
+</details>
+
+### Krav 4: Enhetstestning (Optionellt)
+
+När du planerar dina tester så utgår du ifrån krav och kodregler för att säkra kvaliteten i ditt program på bästa sätt. Testa alla relevanta klasser och metoder med undantag för meny-klassen.
+Implementera testfallen med NUnit. De ska kunna köras med `dotnet test`.  
+Tänk 1-2 testfall per publik metod i varje klass och en testklass per klass.
+
+- Gör ett testprojekt `DbwbbBnB.Tests` med testklasser och testfall som i kmom06.
+
+
+### Krav 5: Bokning med datum & betalning (Optionellt)
+
+Utöka bokningen med datum och betalning. Nu ska du kunna ge ett startdatum när du söker efter lediga övernattningsmöjligheter för ett visst antal gäster (mellan 1-4).
+
+Betalning ska göras antingen med kort eller kontant. Ett kvitto ska skrivas ut på fil. Kvittot ska innehålla betalningssätt, specifikation på vad betalningen omfattar. Till exempel kan det vara en stuga med städning och frukost. Om det betalats med kort ska kortnumret vara med.
+
+
+### Krav 6: Dela upp i klassbibliotek och konsolprojekt  (Optionellt)
+
+Dela upp i klassbibliotek och konsolprojekt enligt extraövningen från Kmom05. Ladda ner en webbsida och testa mot en webbsida.
+
+Dokumentera koden enligt extraövning från Kmom06.
+
+## Tester - KOMMER SENARE
+
+**OBS Använd de automatiska testerna när du är klar!**
+
+Testerna testar enbart strukturen och något enstaka krav. Du förväntas själv testa ditt program och se till att det följer kraven.
+
+```bash title="Hämta enhetstesterna:"
+task download-tests -- kmom10
+```
+
+Mer detaljerade tester kommer att köras i samband med rättning.
+
+
+## Resultat & Redovisning
+
+Dubbelkolla att du följt kraven i [Projektet ska innehålla](/kmom/kmom0710/#projektet-ska-innehålla) och var i koden du gjort det.
+
+Dubbelkolla att du följt [Krav](/kmom/kmom0710/#krav) och [Kodregler](/kmom/kmom0710/#kodregler).
+
+Läs [instruktionen om hur du skall redovisa](/laromaterial/instruktion/resultat-och-redovisning).  
+
+Utöver en vanlig inlämning med taggning så ska du också göra en [Pull Request](/laromaterial/instruktion/gor-en-pr).
+
+### Rapport
+
+Du ska skriva en rapport med rubriker, olika kapitel, textstycken och hela meningar.
+
+Rapport ska innehålla:
+
+- Inledning om projektet med vilka krav du implementerat
+- Ett kapitel för implementationen
+  - Ett delkapitel där du jämför din arbetsbeskrivning mot hur du genomförde arbetet. Blev det stora ändringar eller fungerade din usprungliga plan? Hade du missat något väsentligt? Hur gick det med dina tester av klasserna - var de tillräckliga?
+  - Ett delkapitel där du övergripande redogör för skillnaderna i det ursprunliga och det slutliga klassdiagrammet.
+  - Ett delkapitel per krav 10-15 meningar
+- Ett kapitel där du beskriver vad tycker du om projektet? Hur gick det? Vad var mest utmanande? Vad är du mest stolt över?
+- Ett kapitel om vad tycker du om kursen? Om du skulle rekommendera kursen, vad ger du för betyg 1-10 (10 är bäst)?
+
+Skriv rapporten i en fil `report.pdf` under kmom10 i din PR.
+
+### Klassdiagram
+
+Lägg ditt uppdaterade klassdiagram som en fil under kmom10 i din PR.
+
+### Redovisningsvideo
+
+Du ska lämna in en redovisningsvideo på **7-10 min** (håll tiden) som innehålla:
+
+- Id, visa ditt leg i början av videon
+- Visa dig (hela videon)
+- Inledning med vilka krav du gjort
+- Gå kort igenom ditt uppdaterade klassdiagram
+- Kör programmet på ena halvan av skärmen och visa koden på den andra.
+  - Demonstrera programmets funktioner och visa samtidigt vilken kod som utför det som händer.
+  - Förklara hur koden fungerar och hur den hänger ihop med programmets beteende.
+
+Redovisa länken till din video som en kommentar i din PR.
+
+Följande resulterar direkt i att inlämningen underkänd (U):
+
+- länken till videon fungerar inte (utan att behöva begära behörighet eller vidta några andra åtgärder)
+- videon spelas inte upp direkt
+- videon ligger inte i intervallet 7-10 min
+- någon av ovanstående punkter saknas
+
+Vill ha tips om hur du kan förbereda och utföra en slutpresentation av ditt projekt, kan läsa dokumentet [Planera din slutpresentation](/laromaterial/instruktion/planera-din-slutpresentation) och [Spela in en redovisningsvideo med OBS](/laromaterial/instruktion/redovisningsvideo-spela-in).
+
+:::note
+Vi kan begära att du gör ett muntligt förhör om vi inte tycker att det framgår att du har skrivit och förstår din kod.
+:::
+
+### Checklista inlämning
+
+<TaskList>
+  <Task completed={false}>Implementera krav 1-3 (optionellt 4-6) och gör en PR (bth/submit/kmom10)</Task>
+  <Task completed={false}>Skriv en rapport och lägg filen i din PR</Task>
+  <Task completed={false}>Uppdatera ditt klassdiagram och lägg filen i din PR</Task>
+  <Task completed={false}>Spela in en video och lämna in länken i en kommentar i din PR</Task>
+</TaskList>
+
+<LinkCard 
+  title="Tillbaka till startsidan"
+  href="/"
+/>
