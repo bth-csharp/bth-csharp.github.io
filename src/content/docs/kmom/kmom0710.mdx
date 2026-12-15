@@ -320,8 +320,6 @@ public interface IBedAndBreakfast
     // Book an accommodation for an accommodation with accommodationName with the specific accommodationData
     // for a guest with guestId and for a number of nights. accommodationData is the answers on the prompts
     // from method AccommodationPrompts.
-    // Returns a string with a summary of the booking with price information
-    // Returns "No information" if the booking went wrong
     public void BookAccommodation(string accommodationName, List<string> accommodationData, int guestId, int numberOfNights = 1);
 
     // Cancel a booking with a specific accommodationName
