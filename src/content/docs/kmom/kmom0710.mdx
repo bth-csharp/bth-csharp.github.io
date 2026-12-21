@@ -36,8 +36,10 @@ Du ska utveckla ett objektorienterat system i C# för ett Bed & Breakfast (Dbweb
 
 Du ska arbeta individuellt och inga hjälpmedel utöver kursmaterialet är tillåtna.
 
-Spara alla filer under `kmom10`.
+Spara alla filer i `kmom10`-katalogen.
 :::
+
+Projekt och redovisning tar ca 30-80 timmar. Där de obligatoriska 3 första kraven beräknas ta 30-40 timmar.
 
 ## Förutsättning
 
@@ -193,7 +195,7 @@ Börja med att ta fram ett övergripande klassdiagram i vilket det framgår vilk
 
 Du ska också göra en arbetsbeskrivning där du beskriver hur du planerar att genomföra projektet.
 
-Det är helt naturligt att behöva justera klassdiagrammet under arbetets gång. Du får exempelvis lägga till attribut och metoder, ändra parametrar eller göra mindre justeringar av klassernas ansvar.
+Det är helt naturligt att behöva justera klassdiagrammet under arbetets gång. Du får exempelvis lägga till attribut och metoder, ändra parametrar eller göra mindre justeringar av klassernas ansvar. Kanske behöver du lägga till någon klass eller dela upp någon klass.
 
 Däremot ska den övergripande strukturen finnas med redan från början. Det innebär att de viktigaste klasserna, deras ansvar och relationerna mellan dem ska vara genomtänkta och framgå av det ursprungliga klassdiagrammet.
 
@@ -250,7 +252,10 @@ Dbwebb B&B har även en gästlista med gäster. Du skapar gästlistan genom att 
 public interface IBedAndBreakfast
 {
     // Returns a list of strings with information about the accommodations
-    // for example: [ "ROOM", "Utsikten", "1", etc...]
+    // for example: [ "ROOM:Utsikten har plats för 2 personer med delat badrum. Frukost ingår. etc", 
+    // "TENT: Militärtältet..etc", etc...]
+    // One string per accommodation. All should be on format "TYPE:a description of your choice that
+    // describes the accommodation.
     // Type can be ROOM, TENT or COTTAGE.
     public List<string> AccommodationDescription();
 
@@ -316,7 +321,10 @@ public interface IBedAndBreakfast
 {
   ...
     // Returns a list of strings with information about the available accommodations
-    // for example: [ "ROOM", "Utsikten", "1", etc...]
+    // for example: [ "ROOM:Utsikten har plats för 2 personer. Frukost ingår. Delat badrum. etc", 
+    // "TENT:Militärtältet..etc", etc...]
+    // One string per accommodation. All should be on format "TYPE:a description of your choice that
+    // describes the accommodation.
     // Type can be ROOM, TENT or COTTAGE.
     public List<string> AvailableAccommodationDescription();
 
@@ -398,11 +406,11 @@ Rapport ska innehålla:
 - Ett kapitel där du beskriver vad tycker du om projektet? (Frivilligt) Hur gick det? Vad var mest utmanande? Vad är du mest stolt över?
 - Ett kapitel om vad tycker du om kursen? (Frivilligt) Om du skulle rekommendera kursen, vad ger du för betyg 1-10 (10 är bäst)?
 
-Skriv rapporten i en fil `report.pdf` under kmom10 i din PR.
+Skriv rapporten i en fil `report.pdf` och spara i `kmom10`-katalogen.
 
 ### Klassdiagram
 
-Lägg ditt uppdaterade klassdiagram som en fil under kmom10 i din PR.
+Lägg ditt uppdaterade klassdiagram som en fil och spara i `kmom10`-katalogen.
 
 ### Redovisningsvideo
 
@@ -433,6 +441,8 @@ Vi kan begära att du gör ett muntligt förhör om vi inte tycker att det framg
 :::
 
 ### Checklista inlämning
+
+Allt lämnas in samma dag, se Canvas för aktuellt datum.
 
 <TaskList>
   <Task completed={false}>Implementera krav 1-3 (optionellt 4-6) och gör en PR (bth/submit/kmom10)</Task>
