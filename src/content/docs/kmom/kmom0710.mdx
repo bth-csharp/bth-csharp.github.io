@@ -70,7 +70,7 @@ Arbeta i `kmom10`-katalogen och namnge konsolprojektet `DbwebbBnB`.
   - överlagring
   - överskuggning
   - filhantering (läsa från och/eller spara på fil endast vid uppstart/avslut av programmet)
-  - felhantering med undantag
+  - felhantering med undantag (eget exception)
   - ett konsolprojekt
 
 
@@ -156,7 +156,7 @@ import cottage from '@assets/img/kmom10/cottage.jpg';
     float="right"
 />
 
-För de gäster som vill bo lite mer avskilt men fortfarande bekvämt så är stuga ett alternativ. Här kan gästerna köra ända fram till stugan. Stugan kostar 800 kr natten. Stugorna är något enklare inredda och här är husdjur tillåtna. Max 4 personer per stuga. 
+För de gäster som vill bo lite mer avskilt men fortfarande bekvämt så är stuga ett alternativ. Här kan gästerna köra ända fram till stugan. Stugan kostar 800 kr natten. Stugorna är något enklare inredda och här är husdjur tillåtna. Max 4 personer per stuga.
 
 - 2 våningssängar med eget badrum och pentry
 - parkeringsplats ingår i priset
@@ -183,7 +183,7 @@ För det gäster som vill ha ett budgetboende med mer naturupplevelse så finns 
 <br></br>
 
 ## Krav
-Kravet består av två delar. Den första delen ska göras <u>innan</u> du börjar implementera. Tanken är att du ska tänka igenom hur lösningen ska byggas upp (klassdiagram) och hur du ska planera ditt arbete (arbetsbeskrivning).
+Kravet består av två delar. Den första delen ska göras **innan** du börjar implementera. Tanken är att du ska tänka igenom hur lösningen ska byggas upp (klassdiagram) och hur du ska planera ditt arbete (arbetsbeskrivning).
 
 I den andra delen ska du relatera och reflektera över hur den slutliga uppbyggnaden blev (klassdiagram) och hur väl planering över arbetet fungerade. Detta görs i en rapport.
 
@@ -192,6 +192,12 @@ I den andra delen ska du relatera och reflektera över hur den slutliga uppbyggn
 Börja med att ta fram ett övergripande klassdiagram i vilket det framgår vilka klasser som ingår i lösningen samt hur dessa relaterar till varandra. Relevanta/Uppenbara attribut och metoder ska finnas med.
 
 Du ska också göra en arbetsbeskrivning där du beskriver hur du planerar att genomföra projektet.
+
+Det är helt naturligt att behöva justera klassdiagrammet under arbetets gång. Du får exempelvis lägga till attribut och metoder, ändra parametrar eller göra mindre justeringar av klassernas ansvar.
+
+Däremot ska den övergripande strukturen finnas med redan från början. Det innebär att de viktigaste klasserna, deras ansvar och relationerna mellan dem ska vara genomtänkta och framgå av det ursprungliga klassdiagrammet.
+
+Om du behöver göra omfattande förändringar, exempelvis skapa om stora delar av klassstrukturen eller ändra flera centrala relationer, tyder det på att den ursprungliga planeringen inte var tillräckligt genomarbetad.
 
 #### Del 1 (inlämning Canvas)
 
@@ -206,7 +212,7 @@ Vi rekommenderar att du redan nu gör en mall för din rapport för att kunna fy
 
 Under arbetets gång kommer du förmodligen behöva lägga till och göra mindre ändringar i klassdiagrammet. Din slutliga lösning får dock inte skilja sig markant från det du utgått ifrån.
 
-När du har implementerat klart så uppdaterar du klassdiagrammet och sparar det i `kmom10`-katalogen. I [rapporten](#rapport) förväntas du följa upp din arbetsbeskrivning. Börja därför direkt på rapporten och fyll i den under tiden du implementerar.
+När du har implementerat klart så uppdaterar du klassdiagrammet och sparar det som en ny fil i `kmom10`-katalogen. I [rapporten](#rapport) förväntas du följa upp din arbetsbeskrivning. Börja därför direkt på rapporten och fyll i den under tiden du implementerar.
 
 För att uppfylla del 2 ska du alltså göra ett **uppdaterat klassdiagram** som motsvara din implementation och skriva en **rapport**.
 
@@ -334,7 +340,7 @@ public interface IBedAndBreakfast
 
 ### Krav 4: Enhetstestning (Optionellt)
 
-När du planerar dina tester så utgår du ifrån krav och kodregler för att säkra kvaliteten i ditt program på bästa sätt. Testa alla relevanta klasser och metoder med undantag för meny-klassen.
+När du planerar dina tester så utgår du ifrån krav och kodregler för att säkra kvaliteten i ditt program på bästa sätt. Testa alla relevanta klasser och metoder i krav 2 och 3 med undantag för meny-klassen.
 Implementera testfallen med NUnit. De ska kunna köras med `dotnet test`.  
 Tänk 1-2 testfall per publik metod i varje klass och en testklass per klass.
 
@@ -345,24 +351,25 @@ Tänk 1-2 testfall per publik metod i varje klass och en testklass per klass.
 
 Utöka bokningen med datum och betalning. Nu ska du kunna ge ett startdatum när du söker efter lediga övernattningsmöjligheter för ett visst antal gäster (mellan 1-4).
 
+Du väljer själv om gästen betalar vid bokning, incheckning eller utcheckning.
+
 Betalning ska göras antingen med kort eller kontant. Ett kvitto ska skrivas ut på fil. Kvittot ska innehålla betalningssätt, specifikation på vad betalningen omfattar. Till exempel kan det vara en stuga med städning och frukost. Om det betalats med kort ska kortnumret vara med.
 
 
 ### Krav 6: Dela upp i klassbibliotek och konsolprojekt  (Optionellt)
 
-Dela upp i klassbibliotek och konsolprojekt enligt extraövningen från Kmom05. Ladda ner en webbsida och testa mot en webbsida.
+Dela upp i klassbibliotek och konsolprojekt enligt extraövningen från Kmom05. Ladda ner en webbsida och testa mot den. **Kommer senare, troligen tillgänglig någon gång den 12/1**
 
 Dokumentera koden enligt extraövning från Kmom06.
 
-## Tester - KOMMER SENARE
+
+## Tester
 
 **OBS Använd de automatiska testerna när du är klar!**
 
 Testerna testar enbart strukturen och något enstaka krav. Du förväntas själv testa ditt program och se till att det följer kraven.
 
-```bash title="Hämta enhetstesterna:"
-task download-tests -- kmom10
-```
+Du hämta enhetstesterna med kommandot `task download-tests -- kmom10` och kör dem med `task test -- kmom10` eller genom `dotnet test` i testprojektet.
 
 Mer detaljerade tester kommer att köras i samband med rättning.
 
@@ -385,8 +392,8 @@ Rapport ska innehålla:
 
 - Inledning om projektet med vilka krav du implementerat
 - Ett kapitel för implementationen
-  - Ett delkapitel där du jämför din arbetsbeskrivning mot hur du genomförde arbetet. Blev det stora ändringar eller fungerade din usprungliga plan? Hade du missat något väsentligt? Hur gick det med dina tester av klasserna - var de tillräckliga?
-  - Ett delkapitel där du övergripande redogör för skillnaderna i det ursprunliga och det slutliga klassdiagrammet.
+  - Ett delkapitel där du jämför din arbetsbeskrivning mot hur du genomförde arbetet. Blev det stora ändringar eller fungerade din ursprungliga plan? Hade du missat något väsentligt? Hur gick det med dina tester av klasserna - var de tillräckliga?
+  - Ett delkapitel där du övergripande redogör för skillnaderna i det ursprungliga och det slutliga klassdiagrammet.
   - Ett delkapitel per krav 10-15 meningar
 - Ett kapitel där du beskriver vad tycker du om projektet? (Frivilligt) Hur gick det? Vad var mest utmanande? Vad är du mest stolt över?
 - Ett kapitel om vad tycker du om kursen? (Frivilligt) Om du skulle rekommendera kursen, vad ger du för betyg 1-10 (10 är bäst)?
@@ -401,6 +408,7 @@ Lägg ditt uppdaterade klassdiagram som en fil under kmom10 i din PR.
 
 Du ska lämna in en redovisningsvideo på **7-10 min** (håll tiden) som innehålla:
 
+- Spela in videon i normal hastighet (1x), så att både bild och ljud återges naturligt.
 - Id, visa ditt leg i början av videon
 - Visa dig (hela videon)
 - Inledning med vilka krav du gjort
